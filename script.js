@@ -4,7 +4,8 @@ const videos = {pitch:"", hydrogel:"", ble:"", ledger:""};
 const $ = selector => document.querySelector(selector);
 
 
-let zh = false;
+const contactPage = !!$("#contact-page");
+let zh = sessionStorage.flexLang==="zh";
 let cny = localStorage.currency === "CNY";
 let count = 1000;
 const t = (en,cn) => zh ? cn : en;
@@ -22,19 +23,24 @@ function render(){
   $("#language").ariaLabel=t("Language","语言");
   $("#menu").ariaLabel=t("Menu","菜单");
   $("nav").ariaLabel=t("Main navigation","主导航");
-  $("dialog button").ariaLabel=t("Close","关闭");
-  $("#plus").ariaLabel=t("Zoom in","放大");
-  $("#minus").ariaLabel=t("Zoom out","缩小");
   for(const button of document.querySelectorAll("[data-lang]")){
     button.setAttribute("aria-pressed",button.dataset.lang===t("en","zh"));
   }
   document.dispatchEvent(new Event("language"));
-  $(".contact").textContent = $("#contact h2").textContent = t("Contact Us","联系我们");
+  $(".contact").textContent = t("Contact Us","联系我们");
   const technology=t("How it works","工作原理"), cases=t("Usage Scenarios","使用场景"), research=t("Research","研究资料");
   const team=t("Project Team","项目团队");
   $("nav").innerHTML=`<a href="#technology">${technology}</a><a href="#solutions">${cases}</a><a href="#research">${research}</a><a href="#team">${team}</a>`;
   $("#links").innerHTML=$("nav").innerHTML+`<a href="#pricing">${t("Pricing","费用估算")}</a>
     <button id="theme">${localStorage.theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式")}</button>`;
+  if(contactPage){
+    for(const link of document.querySelectorAll("nav a,#links a"))link.href="index.html"+link.hash;
+    renderContact();
+    return;
+  }
+  $("dialog button").ariaLabel=t("Close","关闭");
+  $("#plus").ariaLabel=t("Zoom in","放大");
+  $("#minus").ariaLabel=t("Zoom out","缩小");
   $("#wear span").textContent=t("FlexSense reader and patch","FlexSense 读取器与贴片概念图");
   const members=[
     [t("Tyler Cao","曹宇宽"),t("CEO (Hardware & Partnerships)","CEO (硬件 & 合作)")],
@@ -48,7 +54,7 @@ function render(){
     '<h1>'+t("Your body talks <br>It translates","读懂汗水")+'<span>.</span></h1><p>'+
     t("A wearable patch and a reusable reader designed to track electrolyte loss and heat exposure as you sweat.","可穿戴贴片与可复用读取器，旨在持续追踪出汗时的电解质流失和热暴露。")+
     '</p><a class="cta" href="#technology">'+technology+arrow+'</a>';
-  $("figcaption").textContent = t("Concept illustration","FlexSense 效果模拟图");
+  $("figcaption").textContent = t("Concept illustration","FlexSense 手臂佩戴效果模拟图");
   $("#poster").alt=$("figcaption").textContent;
   $("#story").innerHTML = tag(technology)+`<h2>${t("A fresh patch.<br>One reader.","更换贴片，保留读取器。")}</h2><p>${t("A soft hydrogel patch sits against the skin. The Bluetooth reader snaps onto it, so you can change the patch without replacing the electronics.","柔软的水凝胶贴片贴合皮肤，蓝牙读取器扣在贴片上。每次只需更换贴片，就能继续使用电子部件。")}</p>`+
     explanation(t("What the patch senses","贴片感知什么"),t("The design uses skin contact and temperature readings to estimate heat exposure. Comparing sweat at two points could help account for evaporation when estimating electrolyte loss.","设计通过皮肤接触和温度读数估计热暴露。对比两处汗液信号，有望在估算电解质流失时校正蒸发影响。"))+
@@ -117,10 +123,10 @@ document.addEventListener("click",e=>{
   closeMenu();
   if(!item)return;
   if(item.dataset.lang||item.id==="theme"){
-    const anchor=Array.from(document.querySelectorAll("main section,footer"))
+    const anchor=Array.from(document.querySelectorAll("main section"))
       .find(el=>el.getBoundingClientRect().bottom>$("header").offsetHeight);
     const top=anchor?.getBoundingClientRect().top;
-    if(item.dataset.lang)zh=item.dataset.lang==="zh";
+    if(item.dataset.lang){zh=item.dataset.lang==="zh";sessionStorage.flexLang=item.dataset.lang}
     else localStorage.theme=localStorage.theme==="dark"?"light":"dark";
     render();
     if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:"instant"});
@@ -133,7 +139,7 @@ document.addEventListener("click",e=>{
     document.getElementById(item.hash.slice(1)).open=true;
   }
 });
-$("dialog").onclick=()=>$("dialog").close();
+if(!contactPage)$("dialog").onclick=()=>$("dialog").close();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#links").hidden){closeMenu();$("#menu").focus()}});
 const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries)if(isIntersecting){
@@ -143,7 +149,7 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:"0px 0px -6% 0px"});
 function animateSections(){
   observer.disconnect();
-  for(const el of document.querySelectorAll("#reader-model,#story,#cases,#wear,#research,#team,footer")){
+  for(const el of document.querySelectorAll("#reader-model,#story,#cases,#wear,#research,#team")){
     el.classList.toggle("pending",el.getBoundingClientRect().top>innerHeight*.94);
     observer.observe(el);
   }
