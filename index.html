@@ -19,18 +19,25 @@
     <a class="brand" href="#home" aria-label="FlexSense"><i></i><i></i></a>
     <nav></nav>
     <div class="tools">
-      <a id="model" href="#home">Model</a>
+      <a id="model" href="#reader-model">Model</a>
       <div id="language" role="group">
         <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <a class="contact" href="#contact">Contact Us</a>
+      <a class="contact" href="contact.html">Contact Us</a>
     </div>
     <div id="links" hidden></div>
   </header>
   <main>
     <section id="home">
       <div id="intro"></div>
-      <div class="product">
+      <figure>
+        <img id="poster" fetchpriority="high" src="assets/wear.webp" width="1881" height="836" alt="FlexSense">
+        <figcaption></figcaption>
+      </figure>
+    </section>
+    <section id="technology" class="wrap split">
+      <div class="product" id="reader-model">
+        <div class="tag" id="board-title"></div>
         <div id="stage"><canvas id="board" tabindex="0"></canvas></div>
         <div id="controls">
           <span id="hint"></span>
@@ -40,12 +47,6 @@
           <button id="reset">↺</button>
         </div>
       </div>
-    </section>
-    <section id="technology" class="wrap split">
-      <figure>
-        <div><img id="poster" loading="lazy" src="assets/reader.webp" width="1024" height="1024" alt="FlexSense"></div>
-        <figcaption></figcaption>
-      </figure>
       <article id="story"></article>
     </section>
     <section id="solutions">
@@ -55,7 +56,6 @@
     <section class="wrap" id="research"></section>
     <section class="wrap" id="team" aria-labelledby="team-title"></section>
   </main>
-  <footer id="contact"><h2>Contact Us</h2><a href="mailto:qiyelingxuanjian@163.com">qiyelingxuanjian@163.com</a></footer>
   <dialog><button aria-label="Close">×</button><img alt=""></dialog>
 </body>
 </html>

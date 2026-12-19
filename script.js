@@ -9,6 +9,7 @@ let cny = localStorage.currency === "CNY";
 let count = 1000;
 const t = (en,cn) => zh ? cn : en;
 const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+const explanation = (title,body) => `<h3>${title}</h3><p>${body}</p>`;
 const fold = (title,body,id="") => `<details ${id?'id="'+id+'"':""}><summary>${title}</summary>${body}</details>`;
 const tag = text => '<div class="tag">'+text+'</div>';
 
@@ -34,23 +35,24 @@ function render(){
   $("nav").innerHTML=`<a href="#technology">${technology}</a><a href="#solutions">${cases}</a><a href="#research">${research}</a><a href="#team">${team}</a>`;
   $("#links").innerHTML=$("nav").innerHTML+`<a href="#pricing">${t("Pricing","费用估算")}</a>
     <button id="theme">${localStorage.theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式")}</button>`;
-  $("#wear span").textContent=t("FlexSense on the arm · Concept illustration","FlexSense 手臂佩戴效果模拟图");
+  $("#wear span").textContent=t("FlexSense reader and patch","FlexSense 读取器与贴片概念图");
   const members=[
-    [t("Cao Yukuan","曹宇宽"),t("Hardware","硬件")],
-    [t("Cai Zixuan","蔡子轩"),t("Materials and modeling","材料与建模")],
-    [t("Liu Musong","刘沐凇"),t("Finance and compliance","网站与软件")]
+    [t("Tyler Cao","曹宇宽"),t("CEO (Hardware & Partnerships)","CEO (硬件 & 合作)")],
+    [t("Thomas Cai","蔡子轩"),t("CFO (Economics & Compliance)","CFO (经济 & 合规)")],
+    [t("Miles Liu","刘沐凇"),t("CTO (Software & Modeling)","CTO (软件 & 模型)")]
   ];
   $("#team").innerHTML=`<h2 id="team-title">${team}</h2><dl>${members.map(([name,role])=>
     `<div><dt>${name}</dt><dd>${role}</dd></div>`).join("")}</dl>`;
-  $("#intro").innerHTML=tag(t("FlexSense Reader PCB","FlexSense 读取器电路板"))+
+  $("#board-title").textContent=t("FlexSense Reader PCB","FlexSense 读取器电路板");
+  $("#intro").innerHTML=tag(t("FlexSense Reader & Patch","FlexSense 读取器与贴片"))+
     '<h1>'+t("Your body talks <br>It translates","读懂汗水")+'<span>.</span></h1><p>'+
     t("A wearable patch and a reusable reader designed to track electrolyte loss and heat exposure as you sweat.","可穿戴贴片与可复用读取器，旨在持续追踪出汗时的电解质流失和热暴露。")+
     '</p><a class="cta" href="#technology">'+technology+arrow+'</a>';
-  $("figcaption").textContent = t("FlexSense Concept illustration","FlexSense 概念图");
+  $("figcaption").textContent = t("Concept illustration","FlexSense 效果模拟图");
   $("#poster").alt=$("figcaption").textContent;
   $("#story").innerHTML = tag(technology)+`<h2>${t("A fresh patch.<br>One reader.","更换贴片，保留读取器。")}</h2><p>${t("A soft hydrogel patch sits against the skin. The Bluetooth reader snaps onto it, so you can change the patch without replacing the electronics.","柔软的水凝胶贴片贴合皮肤，蓝牙读取器扣在贴片上。每次只需更换贴片，就能继续使用电子部件。")}</p>`+
-    fold(t("What the patch senses","贴片感知什么"),t("The design uses skin contact and temperature readings to estimate heat exposure. Comparing sweat at two points could help account for evaporation when estimating electrolyte loss.","设计通过皮肤接触和温度读数估计热暴露。对比两处汗液信号，有望在估算电解质流失时校正蒸发影响。"))+
-    fold(t("How alerts would work","提示如何工作"),t("The reader would check skin contact before evaluating changes in heat exposure. It could sound a local alert and sync the record later over Bluetooth.","读取器会先确认皮肤接触，再评估热暴露变化。设计支持本地声音提示，随后通过蓝牙同步记录。"));
+    explanation(t("What the patch senses","贴片感知什么"),t("The design uses skin contact and temperature readings to estimate heat exposure. Comparing sweat at two points could help account for evaporation when estimating electrolyte loss.","设计通过皮肤接触和温度读数估计热暴露。对比两处汗液信号，有望在估算电解质流失时校正蒸发影响。"))+
+    explanation(t("How alerts would work","提示如何工作"),t("The reader would check skin contact before evaluating changes in heat exposure. It could sound a local alert and sync the record later over Bluetooth.","读取器会先确认皮肤接触，再评估热暴露变化。设计支持本地声音提示，随后通过蓝牙同步记录。"));
   $("#cases").innerHTML=tag(cases)+"<h2>"+t("From shifts to training","从工作到训练")+"</h2>"+
     fold(t("Crew recovery","消防休整"),t("Heat builds up under turnout gear. A buzzer could prompt a crew check during a drill, and safety officers could compare alerts with rotation logs afterward.","防护服内的热量不断积聚。蜂鸣器可在演练中提示队员检查，安全员事后可对照轮换记录复盘。"))+
     fold(t("Hot work environments","高温作业"),t("Hands-free alerts could help workers notice changes without checking a phone. Supervisors could review heat exposure alongside breaks over a full shift.","声音提示让工人无需查看手机就能留意变化。主管可将整班的热暴露与休息安排对照。"))+
@@ -141,7 +143,7 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:"0px 0px -6% 0px"});
 function animateSections(){
   observer.disconnect();
-  for(const el of document.querySelectorAll("figure,#story,#cases,#wear,#research,#team,footer")){
+  for(const el of document.querySelectorAll("#reader-model,#story,#cases,#wear,#research,#team,footer")){
     el.classList.toggle("pending",el.getBoundingClientRect().top>innerHeight*.94);
     observer.observe(el);
   }

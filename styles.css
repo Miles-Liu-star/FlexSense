@@ -46,11 +46,16 @@ p{font-size:clamp(18px,1.42vw,23px);color:var(--muted);max-width:690px;margin:24
 
 .wrap{padding:clamp(75px,7vw,136px) var(--g)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
-figure{position:relative}
+figure{position:absolute;inset:0;z-index:-1}
 
-#poster{width:100%;height:100%;border-radius:24px}
+#poster{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:68% 50%;opacity:.82;
+  mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent),
+    linear-gradient(90deg,transparent 5%,#0002 32%,#000 62%);
+  mask-composite:intersect
+}
 
-figcaption{position:absolute;top:101%;color:var(--muted);font-size:13px}
+figcaption{position:absolute;bottom:10px;right:var(--g);color:var(--muted);font-size:13px}
 h2{font-size:clamp(40px,4.25vw,80px);margin:22px 0 32px}
 h3{font-size:26px;letter-spacing:-.04em;margin-top:54px;font-weight:600}
 details{border-top:1px solid var(--line);color:var(--muted)}
@@ -93,7 +98,6 @@ footer h2{margin:0 0 20px}
   h1{font-size:7.9vw}
   #intro p{max-width:43vw}
   .split{display:flex;flex-direction:column;gap:50px;align-items:stretch}
-  figure{width:min(100%,500px);margin:auto}
 }
 @media(min-width:701px) and (max-width:1080px){
 
@@ -128,7 +132,9 @@ nav a:hover,#model:hover{color:var(--blue)}
 #home{background:radial-gradient(ellipse at 74% 48%,#114659,transparent 55%),#031320;display:grid;grid-template-columns:43% 57%;padding-block:45px}
 #intro p{max-width:95%}
 h1{font-size:clamp(58px,7vw,122px)}
-.product{min-width:0}
+.product{min-width:0;scroll-margin-top:24px;background:var(--soft);border-radius:24px;padding-block:24px}
+#board-title{justify-content:center;text-align:center;letter-spacing:.1em}
+#board-title:before{display:none}
 #stage{height:clamp(440px,38vw,690px);color:white}
 #board{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 #board:active{cursor:grabbing}
@@ -139,8 +145,10 @@ h1{font-size:clamp(58px,7vw,122px)}
 #controls #spin{font-size:16px}
 footer{padding:52px var(--g);text-align:right;font-size:17px}
 footer h2{font-size:24px;margin:0 0 9px;letter-spacing:-.03em}
-figure,#story,#cases,#wear,#research,#team,footer{transition:opacity .68s ease,transform .76s cubic-bezier(.2,.7,.22,1)}
+#reader-model,#story,#cases,#wear,#research,#team,footer{transition:opacity .68s ease,transform .76s cubic-bezier(.2,.7,.22,1)}
 #story{transition-delay:.1s}
+#story h3{font-size:20px;margin-top:24px;letter-spacing:-.02em}
+#story h3+p{font-size:16px;margin:6px 0 0}
 .pending{opacity:0;transform:translateY(42px)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
 #links:not([hidden]),dialog[open]{animation:enter .35s ease-out}
@@ -160,7 +168,9 @@ details[open]::details-content{block-size:auto;opacity:1}
   .contact{padding:7px 10px}
   .brand{width:126px;transform:scale(.76)}
   #home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:10px var(--g) 46px;background:radial-gradient(ellipse at 50% 22%,#10475a,transparent 50%),#031320}
-  .product{order:-1;width:100%}
+  figure{position:relative;inset:auto;order:-1;width:100vw;height:340px}
+  #poster{object-position:85% center;mask-image:linear-gradient(transparent,#000 26%,#000 66%,transparent 95%)}
+  figcaption{bottom:0;right:0;left:0}
   #stage{height:clamp(240px,73vw,370px)}
   #intro p{margin-inline:auto;max-width:430px}
   #intro .tag,.cta{margin-inline:auto;justify-content:center}
@@ -207,21 +217,19 @@ nav{gap:clamp(15px,2vw,36px)}
   align-items:center;padding-inline:var(--g);color:var(--ink)
 }
 #wear:before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:url(assets/wear.webp) 68% 50% / cover no-repeat;opacity:.82;
-  mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent),
-    linear-gradient(90deg,transparent 5%,#0002 32%,#000 62%);
-  mask-composite:intersect
+  content:"";position:absolute;top:0;left:69%;transform:translateX(-50%);z-index:-1;
+  height:100%;aspect-ratio:1;background:url(assets/reader.webp) center / contain no-repeat;opacity:.9;
+  mask-image:radial-gradient(ellipse closest-side,#000 66%,transparent 100%)
 }
 #wear span{font-size:clamp(16px,1.55vw,23px);max-width:31%;text-wrap:balance}
 #team{display:grid;grid-template-columns:40% 1fr;gap:5%;background:linear-gradient(var(--paper),var(--soft));align-items:start}
 #team h2{margin:0;max-width:7em}
 #team dl,#team dd{margin:0}
-#team dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 0}
+#team dl>div{display:grid;grid-template-columns:45% 1fr;align-items:baseline;gap:16px;padding:28px 0}
 #team dl>div:first-child{padding-top:6px}
 #team dl>div+div{border-top:1px solid var(--line)}
 #team dt{font-size:clamp(24px,2.1vw,36px);font-weight:500;letter-spacing:-.025em}
-#team dd{color:var(--muted);text-align:right;font-size:clamp(16px,1.25vw,21px)}
+#team dd{color:var(--muted);text-align:left;font-size:clamp(16px,1.25vw,21px)}
 @media(prefers-reduced-motion:no-preference){
   #intro>*{animation:enter .6s ease-out backwards}
   #intro h1{animation-delay:65ms}
@@ -256,7 +264,7 @@ nav{gap:clamp(15px,2vw,36px)}
   #home{background:linear-gradient(var(--paper),transparent 17%,transparent 70%,var(--paper)),
     radial-gradient(ellipse at 50% 25%,var(--glow),transparent 55%),var(--soft)}
   #wear{align-items:flex-end;justify-content:center;height:340px}
-  #wear:before{background-position:85% center;mask-image:linear-gradient(transparent,#000 26%,#000 66%,transparent 95%)}
+  #wear:before{left:50%;height:min(100vw,310px)}
   #wear span{max-width:100%;text-align:center}
   .tools{gap:9px}
   #language{font-size:13px;gap:2px}

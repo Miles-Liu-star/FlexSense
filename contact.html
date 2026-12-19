@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | FlexSense</title>
+  <link rel="stylesheet" href="assets/leaflet-leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="contact.css">
+  <script defer src="assets/leaflet-leaflet.js"></script>
+  <script defer src="contact.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+    <a class="brand" href="index.html#home" aria-label="FlexSense"><i></i><i></i></a>
+    <nav></nav>
+    <div class="tools">
+      <a id="model" href="index.html#reader-model">Model</a>
+      <div id="language" role="group">
+        <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
+      </div>
+      <a class="contact" aria-current="page" href="contact.html">Contact Us</a>
+    </div>
+    <div id="links" hidden></div>
+  </header>
+  <main id="contact-page">
+    <section class="location wrap">
+      <div class="map-frame">
+        <div id="map"></div>
+        <a class="maps-link" href="https://www.amap.com/place/B000A4BC2B" target="_blank" rel="noopener"></a>
+        <span id="map-status" role="status"></span>
+      </div>
+      <div>
+        <h1>Contact Us</h1>
+        <dl>
+          <dt id="address-label"></dt><dd id="address"></dd>
+          <dt id="postal-label"></dt><dd>100080</dd>
+          <dt id="email-label"></dt><dd><a id="recipient" href="mailto:qiyelingxuanjian@163.com">qiyelingxuanjian@163.com</a></dd>
+        </dl>
+      </div>
+    </section>
+    <form novalidate>
+      <h2></h2>
+      <label><span></span><input name="sender" autocomplete="name" required maxlength="100"></label>
+      <label><span></span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label><span></span><input name="subject" required maxlength="160"></label>
+      <label><span></span><textarea name="message" rows="6" required maxlength="1500"></textarea></label>
+      <p role="status" id="feedback"></p>
+      <button class="cta" type="submit"></button>
+    </form>
+  </main>
+</body>
+</html>
