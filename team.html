@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Team | FlexSense</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+    <a class="brand" href="index.html#home" aria-label="FlexSense"><i></i><i></i></a>
+    <nav>
+      <a href="#team-intro" data-zh="团队概览">Overview</a>
+      <a href="#team-story" data-zh="我们的故事">Our Story</a>
+      <a href="#members" data-zh="团队成员">Members</a>
+    </nav>
+    <div class="tools">
+      <div id="language" role="group">
+        <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
+      </div>
+      <a class="contact" href="contact.html">Contact Us</a>
+    </div>
+    <div id="links" hidden></div>
+  </header>
+  <main id="team-page">
+    <section id="team-intro" class="team-hero wrap">
+      <div class="tag">FlexSense</div>
+      <h1 data-zh="我们的团队">Our Team</h1>
+      <p data-zh="三位成员，从硬件、软件和经济可行性三个角度，共同探索如何让汗液监测融入日常。">Three people working on one question. How can we make sweat monitoring practical for everyday use?</p>
+    </section>
+    <section id="team-story" class="wrap story" data-reveal>
+      <img src="assets/reader.webp" alt="FlexSense" width="1254" height="1254">
+      <div>
+        <h2 data-zh="我们的故事">Our Story</h2>
+        <p data-zh="设计 FlexSense 时，有一个问题把我们的工作联系在一起。每次换掉贴肤的部分，电子部件能不能留下来？">One design question brings our work together. When the part that touches your skin needs replacing, can you keep the electronics?</p>
+        <p data-zh="这就是可更换贴片与可复用读取器的设计思路。两者如何连接、怎样理解读数、长期使用需要多少费用，都需要我们一起考虑。">That question is at the heart of our replaceable patch and reusable reader. How the parts fit, how to interpret a reading and what repeated use might cost all shape the design.</p>
+      </div>
+    </section>
+    <section id="members" class="wrap people">
+      <h2 data-zh="团队成员">Meet the team</h2>
+      <div class="profiles">
+        <button type="button" class="profile" aria-expanded="false">
+          <span class="portrait" aria-hidden="true">TC</span>
+          <span class="identity" data-zh="曹宇宽">Tyler Cao</span>
+          <span class="profile-info"><strong>CEO</strong><span data-zh="硬件与合作">Hardware &amp; Partnerships</span></span>
+        </button>
+        <button type="button" class="profile" aria-expanded="false">
+          <span class="portrait" aria-hidden="true">TC</span>
+          <span class="identity" data-zh="蔡子轩">Thomas Cai</span>
+          <span class="profile-info"><strong>CFO</strong><span data-zh="经济与合规">Economics &amp; Compliance</span></span>
+        </button>
+        <button type="button" class="profile" aria-expanded="false">
+          <span class="portrait" aria-hidden="true">ML</span>
+          <span class="identity" data-zh="刘沐凇">Miles Liu</span>
+          <span class="profile-info"><strong>CTO</strong><span data-zh="软件与模型">Software &amp; Modeling</span></span>
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

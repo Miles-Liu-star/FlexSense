@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the FlexSense wearable sweat sensor concept, its reusable reader and the simulations behind the design.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="assets/three.min.js"></script>
-  <script defer src="assets/board.js"></script>
+  <script defer src="assets/sample-model.js"></script>
   <script defer src="script.js"></script>
   <script defer src="viewer.js"></script>
 </head>
@@ -17,9 +17,15 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
       </button>
     <a class="brand" href="#home" aria-label="FlexSense"><i></i><i></i></a>
-    <nav></nav>
+    <nav>
+      <a href="#technology" data-zh="工作原理">How it works</a>
+      <a href="#hydrogel" data-zh="水凝胶">Hydrogel</a>
+      <a href="#solutions" data-zh="使用场景">Usage Scenarios</a>
+      <a href="#research" data-zh="研究资料">Research</a>
+      <a href="#pricing" data-zh="费用估算">Pricing</a>
+    </nav>
     <div class="tools">
-      <a id="model" href="#reader-model">Model</a>
+      <a id="model" href="#home">Model</a>
       <div id="language" role="group">
         <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
       </div>
@@ -30,14 +36,8 @@
   <main>
     <section id="home">
       <div id="intro"></div>
-      <figure>
-        <img id="poster" fetchpriority="high" src="assets/wear.webp" width="1881" height="836" alt="FlexSense">
-        <figcaption></figcaption>
-      </figure>
-    </section>
-    <section id="technology" class="wrap split">
-      <div class="product" id="reader-model">
-        <div class="tag" id="board-title"></div>
+      <div class="sample-model" id="sample-model">
+        <div class="tag" id="sample-title"></div>
         <div id="stage"><canvas id="board" tabindex="0"></canvas></div>
         <div id="controls">
           <span id="hint"></span>
@@ -47,14 +47,44 @@
           <button id="reset">↺</button>
         </div>
       </div>
+    </section>
+    <section id="technology" class="wrap film" data-reveal>
+      <div>
+        <div class="tag" data-zh="产品样例">Product sample</div>
+        <h2 data-zh="从外观到内部结构">Inside FlexSense</h2>
+        <p data-zh="从透明外层到柔性电路，看看电池、传感器和接触电极如何分布在样例中。">Look through the transparent cover and follow the flexible circuit from the battery holder to the sensors and contact pads.</p>
+        <a href="#hardware" data-zh="查看工作原理 ↓">How it works ↓</a>
+      </div>
+      <video controls muted playsinline preload="none" poster="assets/sample.webp" src="assets/sample.mp4"></video>
+    </section>
+    <section id="hardware" class="wrap split">
+      <div class="product" id="reader-model">
+        <div class="tag" id="board-title"></div>
+        <div id="pcb-stage"><canvas id="pcb-board" tabindex="0"></canvas></div>
+        <div id="pcb-controls">
+          <span id="pcb-hint"></span>
+          <button id="pcb-spin"></button>
+          <button id="pcb-minus" aria-label="Zoom out">−</button>
+          <button id="pcb-plus" aria-label="Zoom in">+</button>
+          <button id="pcb-reset">↺</button>
+        </div>
+      </div>
       <article id="story"></article>
+    </section>
+    <section id="hydrogel" class="wrap film" data-reveal>
+      <div>
+        <div class="tag" data-zh="水凝胶">Hydrogel</div>
+        <h2 data-zh="贴合皮肤的那一层">The layer against your skin</h2>
+        <p data-zh="对比日抛、周抛和月抛三种设计，再放大观察凝胶网络、湿态黏附和双层结构的示意动画。">Compare the daily, weekly and monthly designs. The animation takes a closer look at the gel network, wet adhesion and the two layers of the monthly patch.</p>
+      </div>
+      <video controls muted playsinline preload="none" poster="assets/hydrogel.webp" src="assets/hydrogel.mp4"></video>
     </section>
     <section id="solutions">
       <div class="wrap" id="cases"></div>
-      <div id="wear"><span></span></div>
+      <div id="wear" aria-hidden="true"></div>
     </section>
     <section class="wrap" id="research"></section>
-    <section class="wrap" id="team" aria-labelledby="team-title"></section>
+    <section class="wrap" id="pricing" data-reveal></section>
   </main>
   <dialog><button aria-label="Close">×</button><img alt=""></dialog>
 </body>

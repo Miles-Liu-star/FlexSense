@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission and Vision | FlexSense</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+    <a class="brand" href="index.html#home" aria-label="FlexSense"><i></i><i></i></a>
+    <nav>
+      <a href="#mission" data-zh="使命">Mission</a>
+      <a href="#vision" data-zh="愿景">Vision</a>
+      <a href="#values" data-zh="价值观">Values</a>
+      <a href="#purpose" data-zh="社会愿景">Greater Purpose</a>
+    </nav>
+    <div class="tools">
+      <div id="language" role="group">
+        <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
+      </div>
+      <a class="contact" href="contact.html">Contact Us</a>
+    </div>
+    <div id="links" hidden></div>
+  </header>
+  <main id="mission-page">
+    <section class="mission-hero wrap">
+      <img src="assets/mission.webp" alt="" width="1902" height="827" fetchpriority="high">
+      <div>
+        <div class="tag" data-zh="使命与愿景">Mission and Vision</div>
+        <h1 data-zh="看见汗水带走了什么。">See what sweat takes with it.</h1>
+        <p data-zh="我们正在研发 FlexSense 可穿戴贴片，希望让高温作业和运动中的人更容易察觉电解质流失。">We’re developing a wearable patch to help people notice electrolyte loss while they work or train in the heat.</p>
+        <a href="#mission" data-zh="我们的使命 ↓">Our Mission ↓</a>
+      </div>
+      <small data-zh="产品概念图">Product concept</small>
+    </section>
+    <section class="wrap statement" id="mission" data-reveal>
+      <h2 data-zh="我们的使命">Our Mission</h2>
+      <div>
+        <p data-zh="出汗很容易察觉，但很难判断身体随汗液流失了多少盐分。">You can feel yourself sweating. It’s much harder to tell how much salt you’re losing.</p>
+        <p data-zh="消防员穿着防护服、工人在炉前作业、跑者进行长距离训练时，都很难腾出手反复查看手机。我们希望通过贴片持续感知变化，在值得留意时给出简单的提示。">A firefighter in turnout gear, a worker at a furnace and a runner on a long climb have little time to check a screen. Our goal is to turn changes in sweat into a simple cue to pause and check in.</p>
+      </div>
+    </section>
+    <section id="vision" class="wrap vision" data-reveal>
+      <div>
+        <h2 data-zh="我们的愿景">Our Vision</h2>
+        <p data-zh="我们希望，查看自身状态能像出门前看天气一样自然。">We want a personal check-in to feel as routine as checking the weather.</p>
+        <p data-zh="长期来看，连续记录可以帮助人们比较不同班次和训练中的变化。班组可以据此重新安排休息时间，运动者也可以了解气温变化对同一段跑程的影响。">Over time, patterns across shifts could help crews rethink when to take breaks. Runners could compare the same route on cool and hot days and plan their next session with more context.</p>
+      </div>
+      <div class="arm" role="img" aria-label="FlexSense"></div>
+    </section>
+    <section id="values" class="wrap values" data-reveal>
+      <div>
+        <h2 class="tag" data-zh="我们的价值观">Our Values</h2>
+        <h3 data-zh="人的安全">Human Safety</h3>
+        <p data-zh="我们首先考虑佩戴者。一次提示应该让人知道何时需要留意自身状态。没有收到提示，也不能据此判断环境安全。">We start with the wearer. A cue should be easy to notice and understand. Silence should never be mistaken for an all-clear.</p>
+      </div>
+      <dl>
+        <div><dt data-zh="创新">Innovation</dt><dd data-zh="从实际佩戴中的难题出发，例如如何只更换贴片，同时继续使用读取器。">Start with a practical question. Can someone replace the patch and keep using the same reader?</dd></div>
+        <div><dt data-zh="便捷易用">Accessibility</dt><dd data-zh="让双手忙碌、无法随时查看手机的人也能接收提示。">Design for people whose hands are busy and whose phones are out of reach.</dd></div>
+        <div><dt data-zh="可靠性">Reliability</dt><dd data-zh="明确区分模拟结果和实际佩戴数据，说明每个估算值的局限。">Distinguish simulations from wear tests and explain the limits of each estimate.</dd></div>
+        <div><dt data-zh="责任">Responsibility</dt><dd data-zh="让佩戴者知道记录了什么、记录的用途，以及哪些人可以查看。">Make it clear what gets recorded, why it matters and who can see it.</dd></div>
+      </dl>
+    </section>
+    <section id="purpose" class="wrap purpose" data-reveal>
+      <h2 data-zh="更长远的社会愿景">Our Greater Purpose</h2>
+      <p data-zh="一次读数怎样才能帮助一个人？我们希望从汗液中的变化出发，把个人能看懂的提示、班组能改进的工作安排，以及能经受实际检验的技术连接起来。">What makes a reading useful? For us, it starts with a change in sweat and ends with a decision someone can make. Three UN Sustainable Development Goals help frame the questions we need to answer.</p>
+      <div class="goals">
+        <article>
+          <h3><a href="https://sdgs.un.org/goals/goal3" data-zh="目标 3 · 良好健康与福祉 ↗">SDG 3 · Health and well-being ↗</a></h3>
+          <p data-zh="同一条跑步路线，炎热午后和凉爽清晨的出汗情况可能很不同。我们希望把汗液信号转化为易懂的变化趋势，让人能结合自己的感受回顾训练，提前安排下一次的休息时间。">The same run can feel different on a hot afternoon and a cool morning. We want to make changes in sweat easy to compare with how a run felt, so people can plan breaks before their next session.</p>
+        </article>
+        <article>
+          <h3><a href="https://sdgs.un.org/goals/goal8" data-zh="目标 8 · 体面工作与职业安全 ↗">SDG 8 · Safer working conditions ↗</a></h3>
+          <p data-zh="消防演练中，如果提示总在轮换前出现，安全员就有了一个具体的复盘问题：休整安排是否合适？我们希望用经过验证的提示记录辅助班组讨论，同时保留现有的现场安全检查。">If alerts repeatedly came just before a crew rotation in a fire drill, a safety officer could ask whether the timing of breaks needs review. Validated alerts could inform that discussion alongside established safety checks.</p>
+        </article>
+        <article>
+          <h3><a href="https://sdgs.un.org/goals/goal9" data-zh="目标 9 · 产业、创新与基础设施 ↗">SDG 9 · Industry and innovation ↗</a></h3>
+          <p data-zh="将贴片与读取器分开，让电子部件有机会重复使用。我们还需要在反复更换贴片后检验读数的一致性，并记录长期使用成本，才能判断这种设计能否让更多人用得起。">A replaceable patch lets the same reader serve across shifts. To learn whether that design makes monitoring more accessible, we need to test consistency across patch changes and track the cost of repeated use.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
