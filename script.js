@@ -7,7 +7,6 @@ const $ = selector => document.querySelector(selector);
 const page = $("main").id.replace("-page","") || "index";
 const contactPage = !!$("#contact-page");
 let zh = sessionStorage.flexLang==="zh";
-let cny = localStorage.currency === "CNY";
 let count = 1000;
 const t = (en,cn) => zh ? cn : en;
 const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
@@ -20,10 +19,10 @@ function render(){
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.documentElement.dataset.theme = localStorage.theme || "light";
   document.title=t("FlexSense | Wearable sweat sensor","FlexSense | 可穿戴汗液传感器");
-  if(page==="index")$("#model").textContent=t("Model","模型");
   $("#language").ariaLabel=t("Language","语言");
-  $("#menu").ariaLabel=t("Menu","菜单");
-  $("nav").ariaLabel=t("On this page","本页导航");
+  $("#menu").ariaLabel=t("On this page","本页导航");
+  $("#links").ariaLabel=$("#menu").ariaLabel;
+  $("nav").ariaLabel=t("Main navigation","主导航");
   for(const button of document.querySelectorAll("[data-lang]")){
     button.setAttribute("aria-pressed",button.dataset.lang===t("en","zh"));
   }
@@ -33,16 +32,15 @@ function render(){
   const pages = {
     index:t("Home","首页"),
     mission:t("Mission and Vision","使命与愿景"),
-    team:t("Our Team","我们的团队"),
-    contact:t("Contact Us","联系我们")
+    team:t("Our Team","我们的团队")
   };
   for(const el of document.querySelectorAll("[data-zh]")){
     el.dataset.en ??= el.textContent;
     el.textContent=t(el.dataset.en,el.dataset.zh);
   }
-  $("#links").innerHTML=Object.entries(pages).map(([key,label])=>
-    `<a href="${key}.html"${page===key?' aria-current="page"':""}>${label}</a>`).join("")+
-    `<button id="theme">${localStorage.theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式")}</button>`;
+  $("nav").innerHTML=Object.entries(pages).map(([key,label])=>
+    `<a href="${key}.html"${page===key?' aria-current="page"':""}>${label}</a>`).join("");
+  $("#theme").textContent=localStorage.theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式");
   if(contactPage){renderContact();return}
   if(page!=="index"){
     document.title=pages[page]+" | FlexSense";
@@ -52,13 +50,12 @@ function render(){
   $("#plus").ariaLabel=t("Zoom in","放大");
   $("#minus").ariaLabel=t("Zoom out","缩小");
   $("#sample-title").textContent=t("HP-FLEX-R1 · Sample assembly","HP-FLEX-R1 · 样例装配模型");
-  $("#board-title").textContent=t("HP-MAIN-R1 · Earlier PCB","HP-MAIN-R1 · 早期电路板");
   $("#technology video").ariaLabel=t("FlexSense sample animation","FlexSense 样例展示动画");
   $("#hydrogel video").ariaLabel=t("Hydrogel animation","水凝胶展示动画");
   $("#intro").innerHTML=tag(t("FlexSense Reader & Patch","FlexSense 读取器与贴片"))+
     '<h1>'+t("Your body talks <br>It translates","读懂汗水")+'<span>.</span></h1><p>'+
     t("A wearable patch and a reusable reader designed to track electrolyte loss and heat exposure as you sweat.","可穿戴贴片与可复用读取器，旨在持续追踪出汗时的电解质流失和热暴露。")+
-    '</p><a class="cta" href="#technology">'+technology+arrow+'</a>';
+    '</p><a class="cta" href="#hardware">'+technology+arrow+'</a>';
   $("#story").innerHTML = tag(technology)+`<h2>${t("A fresh patch.<br>One reader.","更换贴片，保留读取器。")}</h2><p>${t("A soft hydrogel patch sits against the skin. The Bluetooth reader snaps onto it, so you can change the patch without replacing the electronics.","柔软的水凝胶贴片贴合皮肤，蓝牙读取器扣在贴片上。每次只需更换贴片，就能继续使用电子部件。")}</p>`+
     explanation(t("What the patch senses","贴片感知什么"),t("The design uses skin contact and temperature readings to estimate heat exposure. Comparing sweat at two points could help account for evaporation when estimating electrolyte loss.","设计通过皮肤接触和温度读数估计热暴露。对比两处汗液信号，有望在估算电解质流失时校正蒸发影响。"))+
     explanation(t("How alerts would work","提示如何工作"),t("The reader would check skin contact before evaluating changes in heat exposure. It could sound a local alert and sync the record later over Bluetooth.","读取器会先确认皮肤接触，再评估热暴露变化。设计支持本地声音提示，随后通过蓝牙同步记录。"));
@@ -72,7 +69,6 @@ function render(){
   document.querySelectorAll("details").forEach((el,i)=>el.open=!!expanded[i]);
 }
 
-function currencyLabel(){return cny?t("CNY ⇄ USD","人民币 ⇄ 美元"):t("USD ⇄ CNY","美元 ⇄ 人民币")}
 function renderResearch(title){
   const charts=["fig1_wear_verification_antispoof","fig2_foundry_8h_compliance","fig3_firefighter_flashover_rehab","fig4_monte_carlo_patent_evap"];
   const names=t(["Skin contact","Foundry shift","Firefighter recovery","Evaporation & uncertainty","Delivery stations"],["皮肤接触","铸造班次","消防休整","蒸发与不确定性","配送站点"]);
@@ -92,32 +88,25 @@ function renderPricing(){
     <h2>${t("Workplace cost calculator","企业费用计算器")}</h2>
     <div class="cost-controls">
       <label for="workers">${t("Workers","人数")} <output for="workers">${count}</output></label>
-      <button id="currency">${currencyLabel()}</button>
     </div>
     <input id="workers" type="range" min="25" max="2000" step="25" value="${count}">
     <div class="limits"><span>25</span><span>2,000</span></div>
-    <div class="estimate"><span>${t("Estimated first-year cost","预计首年费用")}</span>
+    <div class="estimate"><span>${t("Estimated first-year cost (CNY)","预计首年费用（人民币）")}</span>
       <strong id="amount" aria-live="polite"></strong>
     </div>
     <p id="total"></p>
   </div>`;
   $("#workers").oninput=e=>{count=+e.target.value;estimate()};
-  $("#currency").onclick=e=>{
-    cny=!cny;
-    localStorage.currency=cny?"CNY":"USD";
-    e.target.textContent=currencyLabel();
-    estimate();
-  };
   estimate();
 }
 function estimate(){
-  const rate=count>=1000?5:count>=300?6:count>=100?7:8;
-  const money=n=>(cny?"¥":"$")+(n*(cny?7.2:1)).toLocaleString("en-US",{maximumFractionDigits:2});
+  const reader=43.2, rate=count>=1000?36:count>=300?43.2:count>=100?50.4:57.6;
+  const money=n=>"¥"+n.toLocaleString("en-US",{maximumFractionDigits:2});
   $("output").value=count;
-  $("#amount").textContent=money(count*(6+12*rate));
+  $("#amount").textContent=money(count*(reader+12*rate));
   $("#total").textContent=t(
-    `Includes one ${money(6)} reader and ${money(rate)} per month per worker. Excludes patch refills.`,
-    `每人一台 ${money(6)} 的读取器，月费 ${money(rate)}，不含替换贴片。`)+(cny?t(" (1 USD = 7.2 CNY)","（1 美元 = 7.2 元人民币）"):"");
+    `Includes one ${money(reader)} reader and ${money(rate)} per month per worker. Excludes patch refills.`,
+    `每人一台 ${money(reader)} 的读取器，月费 ${money(rate)}，不含替换贴片。`);
 }
 function closeMenu(){
   $("#links").hidden=true;
@@ -184,7 +173,7 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:"0px 0px -6% 0px"});
 function animateSections(){
   observer.disconnect();
-  for(const el of document.querySelectorAll("#reader-model,#story,#cases,#wear,#research,[data-reveal]")){
+  for(const el of document.querySelectorAll("#sample-model,#story,#cases,#wear,#research,[data-reveal]")){
     el.classList.toggle("pending",el.getBoundingClientRect().top>innerHeight*.94);
     observer.observe(el);
   }

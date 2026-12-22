@@ -17,36 +17,28 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
       </button>
     <a class="brand" href="#home" aria-label="FlexSense"><i></i><i></i></a>
-    <nav>
-      <a href="#technology" data-zh="工作原理">How it works</a>
+    <div class="tools">
+      <div id="language" role="group">
+        <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
+      </div>
+      <nav></nav>
+      <a class="contact" href="contact.html">Contact Us</a>
+    </div>
+    <div id="links" role="navigation" hidden>
+      <a href="#home" data-zh="产品概览">Overview</a>
+      <a href="#technology" data-zh="产品样例">Product sample</a>
+      <a href="#hardware" data-zh="工作原理">How it works</a>
       <a href="#hydrogel" data-zh="水凝胶">Hydrogel</a>
       <a href="#solutions" data-zh="使用场景">Usage Scenarios</a>
       <a href="#research" data-zh="研究资料">Research</a>
       <a href="#pricing" data-zh="费用估算">Pricing</a>
-    </nav>
-    <div class="tools">
-      <a id="model" href="#home">Model</a>
-      <div id="language" role="group">
-        <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
-      </div>
-      <a class="contact" href="contact.html">Contact Us</a>
+      <button id="theme"></button>
     </div>
-    <div id="links" hidden></div>
   </header>
   <main>
     <section id="home">
       <div id="intro"></div>
-      <div class="sample-model" id="sample-model">
-        <div class="tag" id="sample-title"></div>
-        <div id="stage"><canvas id="board" tabindex="0"></canvas></div>
-        <div id="controls">
-          <span id="hint"></span>
-          <button id="spin"></button>
-          <button id="minus" aria-label="Zoom out">−</button>
-          <button id="plus" aria-label="Zoom in">+</button>
-          <button id="reset">↺</button>
-        </div>
-      </div>
+      <div class="package-placeholder" aria-hidden="true"></div>
     </section>
     <section id="technology" class="wrap film" data-reveal>
       <div>
@@ -58,15 +50,15 @@
       <video controls muted playsinline preload="none" poster="assets/sample.webp" src="assets/sample.mp4"></video>
     </section>
     <section id="hardware" class="wrap split">
-      <div class="product" id="reader-model">
-        <div class="tag" id="board-title"></div>
-        <div id="pcb-stage"><canvas id="pcb-board" tabindex="0"></canvas></div>
-        <div id="pcb-controls">
-          <span id="pcb-hint"></span>
-          <button id="pcb-spin"></button>
-          <button id="pcb-minus" aria-label="Zoom out">−</button>
-          <button id="pcb-plus" aria-label="Zoom in">+</button>
-          <button id="pcb-reset">↺</button>
+      <div class="product sample-model" id="sample-model">
+        <div class="tag" id="sample-title"></div>
+        <div id="stage"><canvas id="board" tabindex="0"></canvas></div>
+        <div id="controls">
+          <span id="hint"></span>
+          <button id="spin"></button>
+          <button id="minus" aria-label="Zoom out">−</button>
+          <button id="plus" aria-label="Zoom in">+</button>
+          <button id="reset">↺</button>
         </div>
       </div>
       <article id="story"></article>

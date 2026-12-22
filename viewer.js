@@ -186,19 +186,6 @@ function unavailable(prefix,error){
   document.getElementById(prefix+"controls").hidden=true;
 }
 
-const legacy=new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting)return;
-  legacy.disconnect();
-  const file=document.createElement("script");
-  file.src="assets/board.js";
-  file.onload=()=>{
-    try{startViewer("pcb-",makePCB())}catch(error){unavailable("pcb-",error)}
-  };
-  file.onerror=e=>unavailable("pcb-",e);
-  document.head.append(file);
-},{rootMargin:"250px"});
-legacy.observe($("#reader-model"));
-
 const media=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries)if(!isIntersecting)target.pause();
 });

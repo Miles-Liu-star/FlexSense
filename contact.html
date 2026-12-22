@@ -17,17 +17,18 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
       </button>
     <a class="brand" href="index.html#home" aria-label="FlexSense"><i></i><i></i></a>
-    <nav>
-      <a href="#location" data-zh="联系地址">Location</a>
-      <a href="#message-form" data-zh="发送邮件">Send a Message</a>
-    </nav>
     <div class="tools">
       <div id="language" role="group">
         <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
       </div>
+      <nav></nav>
       <a class="contact" aria-current="page" href="contact.html">Contact Us</a>
     </div>
-    <div id="links" hidden></div>
+    <div id="links" role="navigation" hidden>
+      <a href="#location" data-zh="联系地址">Location</a>
+      <a href="#message-form" data-zh="发送邮件">Send a Message</a>
+      <button id="theme"></button>
+    </div>
   </header>
   <main id="contact-page">
     <section id="location" class="location wrap">
