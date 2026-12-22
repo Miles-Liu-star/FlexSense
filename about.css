@@ -2,7 +2,7 @@
   position:relative;isolation:isolate;display:flex;align-items:center;
   min-height:clamp(570px,46vw,880px);background:#020c16;color:white
 }
-.mission-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% center;z-index:-1}
+.mission-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% center;z-index:-1}
 .mission-hero>div{width:48%}
 .mission-hero .tag,.mission-hero a{color:var(--aqua)}
 .mission-hero h1{font-size:clamp(58px,6.2vw,114px);margin:24px 0}
@@ -18,7 +18,7 @@
 .wrap p:last-child,.values dl{margin-block:0}
 .vision,.story{align-items:center;background:var(--soft)}
 .vision{grid-template-columns:1fr 46%;padding-right:0;overflow:hidden}
-.arm{height:100%;min-height:390px;background:url(assets/wear.webp) 86% center/cover;border-radius:24px 0 0 24px}
+.arm{height:100%;min-height:390px;background:url(assets/wear-final.webp) 86% center/cover;border-radius:24px 0 0 24px}
 .values h3{font-size:clamp(40px,4.4vw,78px);margin:0;line-height:1.1}
 .values dl>div{padding:24px 0;border-top:1px solid var(--line)}
 .values dl>div:first-child{border:0;padding-top:0}
@@ -51,7 +51,7 @@
 }
 @media(max-width:760px){
   .mission-hero{padding-top:clamp(250px,70vw,410px);padding-bottom:68px}
-  .mission-hero img{height:clamp(265px,76vw,440px);object-position:90% center;mask-image:linear-gradient(black 65%,transparent)}
+  .mission-hero img{height:clamp(265px,76vw,440px);object-position:96% center;mask-image:linear-gradient(black 65%,transparent)}
   .mission-hero>div{width:100%}
   .mission-hero h1{font-size:clamp(41px,10vw,60px)}
   .statement,.vision,.values,.story{grid-template-columns:1fr;gap:28px}
