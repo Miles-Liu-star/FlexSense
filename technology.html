@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology | FlexSense</title>
+  <meta name="description" content="Explore the FlexSense wearable sweat sensor concept, its reusable reader and the simulations behind the design.">
+  <link rel="stylesheet" href="styles.css?v=tech-1">
+  <link rel="stylesheet" href="gel.css?v=3">
+  <script defer src="script.js?v=tech-1"></script>
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="assets/sample-model.js?v=4168ddd-1"></script>
+  <script defer src="viewer.js?v=4168ddd-1"></script>
+  <script defer src="gel.js?v=3"></script>
+</head>
+<body>
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+    <a class="brand" href="index.html#home" aria-label="FlexSense"><i></i><i></i></a>
+    <div class="tools">
+      <div id="language" role="group">
+        <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html" data-zh="首页">Home</a>
+        <a href="technology.html" aria-current="page" data-zh="技术">Technology</a>
+        <a href="mission.html" data-zh="使命与愿景">Mission and Vision</a>
+        <a href="team.html" data-zh="我们的团队">Our Team</a>
+      </nav>
+      <a class="contact" href="contact.html">Contact Us</a>
+    </div>
+    <div id="links" role="navigation" hidden>
+      <a href="#technology" data-zh="产品样例">Product sample</a>
+      <a href="#hardware" data-zh="工作原理">How it works</a>
+      <a href="#hydrogel" data-zh="水凝胶">Hydrogel</a>
+      <a href="#research" data-zh="研究资料">Research</a>
+      <button id="theme"></button>
+    </div>
+  </header>
+  <main id="technology-page">
+    <div class="gel-scene" aria-hidden="true">
+      <svg class="silk upper" viewBox="0 0 1000 300" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="upper-tone" x1="0" x2="1" y1=".3" y2="0">
+            <stop stop-color="#86b6e4" stop-opacity=".38"/>
+            <stop offset=".55" stop-color="#b0dcf6" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#87d4e0" stop-opacity=".42"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#upper-tone)"><path/><path/><path/></g>
+      </svg>
+      <svg class="silk" viewBox="0 0 1000 300" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="silk-tone" x1="0" x2="0.9" y1="0" y2=".35">
+            <stop stop-color="#89c9ed" stop-opacity=".48"/>
+            <stop offset=".48" stop-color="#98e2e8" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#6aa9e7" stop-opacity=".42"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#silk-tone)"><path/><path/><path/></g>
+      </svg>
+      <canvas id="gel"></canvas>
+    </div>
+    <section id="technology" class="wrap film" data-reveal>
+      <div>
+        <div class="tag" data-zh="产品样例">Product sample</div>
+        <h1 data-zh="从外观到内部结构">Inside FlexSense</h1>
+        <p data-zh="从透明外层到柔性电路，看看电池、传感器和接触电极如何分布在样例中。">Look through the transparent cover and follow the flexible circuit from the battery holder to the sensors and contact pads.</p>
+        <a href="#hardware" data-zh="查看工作原理 ↓">How it works ↓</a>
+      </div>
+      <video controls muted playsinline preload="none" poster="assets/sample.webp" src="assets/sample.mp4"></video>
+    </section>
+    <section id="hardware" class="wrap split">
+      <div class="product sample-model" id="sample-model">
+        <div class="tag" id="sample-title"></div>
+        <div id="stage"><canvas id="board" tabindex="0"></canvas></div>
+        <div id="controls">
+          <span id="hint"></span>
+          <button id="spin"></button>
+          <button id="minus" aria-label="Zoom out">−</button>
+          <button id="plus" aria-label="Zoom in">+</button>
+          <button id="reset">↺</button>
+        </div>
+      </div>
+      <article id="story"></article>
+    </section>
+    <section id="hydrogel" class="wrap film" data-reveal>
+      <div>
+        <div class="tag" data-zh="水凝胶">Hydrogel</div>
+        <h2 data-zh="贴合皮肤的那一层">The layer against your skin</h2>
+        <p data-zh="对比日抛、周抛和月抛三种设计，再放大观察凝胶网络、湿态黏附和双层结构的示意动画。">Compare the daily, weekly and monthly designs. The animation takes a closer look at the gel network, wet adhesion and the two layers of the monthly patch.</p>
+      </div>
+      <video controls muted playsinline preload="none" poster="assets/hydrogel.webp" src="assets/hydrogel.mp4"></video>
+    </section>
+    <section class="wrap" id="research"></section>
+  </main>
+  <dialog><button aria-label="Close">×</button><img alt=""></dialog>
+</body>
+</html>

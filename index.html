@@ -5,11 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlexSense | Wearable sweat sensor</title>
   <meta name="description" content="Explore the FlexSense wearable sweat sensor concept, its reusable reader and the simulations behind the design.">
-  <link rel="stylesheet" href="styles.css?v=4168ddd-1">
-  <script defer src="script.js?v=4168ddd-1"></script>
-  <script defer src="assets/three.min.js"></script>
-  <script defer src="assets/sample-model.js?v=4168ddd-1"></script>
-  <script defer src="viewer.js?v=4168ddd-1"></script>
+  <link rel="stylesheet" href="styles.css?v=tech-1">
+  <script defer src="script.js?v=tech-1"></script>
 </head>
 <body>
   <header>
@@ -23,6 +20,7 @@
       </div>
       <nav aria-label="Main navigation">
         <a href="index.html" aria-current="page" data-zh="首页">Home</a>
+        <a href="technology.html" data-zh="技术">Technology</a>
         <a href="mission.html" data-zh="使命与愿景">Mission and Vision</a>
         <a href="team.html" data-zh="我们的团队">Our Team</a>
       </nav>
@@ -30,11 +28,10 @@
     </div>
     <div id="links" role="navigation" hidden>
       <a href="#home" data-zh="产品概览">Overview</a>
-      <a href="#technology" data-zh="产品样例">Product sample</a>
-      <a href="#hardware" data-zh="工作原理">How it works</a>
-      <a href="#hydrogel" data-zh="水凝胶">Hydrogel</a>
+      <a href="#projections" data-zh="模拟预测">Projections</a>
+      <a href="#value" data-zh="独特价值">Unique Value</a>
+      <a href="#explainer" data-zh="项目讲解">Project Video</a>
       <a href="#solutions" data-zh="使用场景">Usage Scenarios</a>
-      <a href="#research" data-zh="研究资料">Research</a>
       <a href="#pricing" data-zh="费用估算">Pricing</a>
       <button id="theme"></button>
     </div>
@@ -45,48 +42,49 @@
         <div class="tag" data-zh="FlexSense 读取器与贴片">FlexSense Reader &amp; Patch</div>
         <h1>Your body talks <br>It translates<span>.</span></h1>
         <p data-zh="可穿戴贴片与可复用读取器，旨在持续追踪出汗时的电解质流失和热暴露。">A wearable patch and a reusable reader designed to track electrolyte loss and heat exposure as you sweat.</p>
-        <a class="cta" href="#hardware"><span data-zh="工作原理">How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="cta" href="technology.html#hardware"><span data-zh="工作原理">How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="package-placeholder" aria-hidden="true"></div>
     </section>
-    <section id="technology" class="wrap film" data-reveal>
-      <div>
-        <div class="tag" data-zh="产品样例">Product sample</div>
-        <h2 data-zh="从外观到内部结构">Inside FlexSense</h2>
-        <p data-zh="从透明外层到柔性电路，看看电池、传感器和接触电极如何分布在样例中。">Look through the transparent cover and follow the flexible circuit from the battery holder to the sensors and contact pads.</p>
-        <a href="#hardware" data-zh="查看工作原理 ↓">How it works ↓</a>
+    <section id="projections" class="wrap home-feature" data-reveal>
+      <div class="tag" data-zh="模拟预测">Model projections</div>
+      <h2 data-zh="模型能告诉我们什么？">What could FlexSense measure?</h2>
+      <div class="forecast">
+        <article>
+          <h3 data-zh="汗液浓度估算误差">Sweat concentration error</h3>
+          <strong>0.64 <small>mmol/L</small></strong>
+          <p data-zh="在 60 分钟汗液模拟中，蒸发会使下游读数偏高。用两处读数校正后，浓度估算的均方根误差从 23.42 降至 0.64 mmol/L。">In a 60-minute simulation, evaporation raised the downstream reading. Using two readings to correct for it reduced the root mean square error from 23.42 to 0.64 mmol/L.</p>
+        </article>
+        <article>
+          <h3 data-zh="高温作业时长估算">Time spent in high heat</h3>
+          <strong>5.423 <small data-zh="小时">hours</small></strong>
+          <p data-zh="模拟一个 8 小时铸造班次，设定高温作业时长为 5.417 小时。加入传感器噪声和水凝胶批次差异后，10,000 次模拟的平均估算值与基准相差约 22 秒。">An eight-hour foundry shift included 5.417 hours of high heat. Across 10,000 runs with sensor noise and gel variation, the mean estimate differed from that reference by about 22 seconds.</p>
+        </article>
       </div>
-      <video controls muted playsinline preload="none" poster="assets/sample.webp" src="assets/sample.mp4"></video>
+      <p class="model-note" data-zh="以上为数学模型预测，实际佩戴表现仍需测试。">These are simulations. Performance during wear still needs testing.</p>
+      <a href="technology.html#research" data-zh="查看模拟研究与建模报告 ↗">Explore the simulations and report ↗</a>
     </section>
-    <section id="hardware" class="wrap split">
-      <div class="product sample-model" id="sample-model">
-        <div class="tag" id="sample-title"></div>
-        <div id="stage"><canvas id="board" tabindex="0"></canvas></div>
-        <div id="controls">
-          <span id="hint"></span>
-          <button id="spin"></button>
-          <button id="minus" aria-label="Zoom out">−</button>
-          <button id="plus" aria-label="Zoom in">+</button>
-          <button id="reset">↺</button>
-        </div>
-      </div>
-      <article id="story"></article>
+    <section id="value" class="wrap home-feature" data-reveal>
+      <div class="tag" data-zh="独特价值">Unique value</div>
+      <h2 data-zh="让整个班组都用得起。">Built for the whole shift.</h2>
+      <article>
+        <h3 data-zh="降低每次使用的成本">A lower cost for repeat use</h3>
+        <p data-zh="我们的目标是让更多人用得起汗液监测。贴片用完后，读取器可以继续使用。按现有企业方案估算，每台读取器 43.20 元，月费和替换贴片另计。">We want sweat monitoring to be affordable enough for everyone on a team. When the patch needs changing, the reader stays in use. Our workplace estimate puts the reader at ¥43.20, with monthly fees and replacement patches priced separately.</p>
+      </article>
+      <article>
+        <h3 data-zh="关注高温一线的日常需求">An opportunity beyond sports</h3>
+        <p data-zh="我们看好一个容易被忽略的需求：消防员穿着防护服，工人双手忙于操作，往往不方便查看手机。我们希望用本地声音提醒和班后记录，把监测融入他们已有的工作节奏。">We see an overlooked need on the factory floor and at fire drills. Gloves, tools and protective gear can make checking a phone impractical. We’re designing for an audible prompt during work and a record crews can review afterward.</p>
+      </article>
     </section>
-    <section id="hydrogel" class="wrap film" data-reveal>
-      <div>
-        <div class="tag" data-zh="水凝胶">Hydrogel</div>
-        <h2 data-zh="贴合皮肤的那一层">The layer against your skin</h2>
-        <p data-zh="对比日抛、周抛和月抛三种设计，再放大观察凝胶网络、湿态黏附和双层结构的示意动画。">Compare the daily, weekly and monthly designs. The animation takes a closer look at the gel network, wet adhesion and the two layers of the monthly patch.</p>
-      </div>
-      <video controls muted playsinline preload="none" poster="assets/hydrogel.webp" src="assets/hydrogel.mp4"></video>
+    <section id="explainer" class="wrap home-feature" data-reveal>
+      <div class="tag" data-zh="项目讲解">Project video</div>
+      <h2 data-zh="认识 FlexSense">Meet FlexSense</h2>
+      <div class="video-slot"><span data-zh="讲解视频即将上线">Video coming soon</span></div>
     </section>
     <section id="solutions">
       <div class="wrap" id="cases"></div>
-      <div id="wear" aria-hidden="true"></div>
     </section>
-    <section class="wrap" id="research"></section>
     <section class="wrap" id="pricing" data-reveal></section>
   </main>
-  <dialog><button aria-label="Close">×</button><img alt=""></dialog>
 </body>
 </html>
