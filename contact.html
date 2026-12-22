@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Us | FlexSense</title>
   <link rel="stylesheet" href="assets/leaflet-leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4168ddd-1">
   <link rel="stylesheet" href="contact.css">
   <script defer src="assets/leaflet-leaflet.js"></script>
   <script defer src="contact.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=4168ddd-1"></script>
 </head>
 <body>
   <header>
@@ -21,7 +21,11 @@
       <div id="language" role="group">
         <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <nav></nav>
+      <nav aria-label="Main navigation">
+        <a href="index.html" data-zh="首页">Home</a>
+        <a href="mission.html" data-zh="使命与愿景">Mission and Vision</a>
+        <a href="team.html" data-zh="我们的团队">Our Team</a>
+      </nav>
       <a class="contact" aria-current="page" href="contact.html">Contact Us</a>
     </div>
     <div id="links" role="navigation" hidden>

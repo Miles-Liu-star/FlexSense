@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlexSense | Wearable sweat sensor</title>
   <meta name="description" content="Explore the FlexSense wearable sweat sensor concept, its reusable reader and the simulations behind the design.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4168ddd-1">
+  <script defer src="script.js?v=4168ddd-1"></script>
   <script defer src="assets/three.min.js"></script>
-  <script defer src="assets/sample-model.js"></script>
-  <script defer src="script.js"></script>
-  <script defer src="viewer.js"></script>
+  <script defer src="assets/sample-model.js?v=4168ddd-1"></script>
+  <script defer src="viewer.js?v=4168ddd-1"></script>
 </head>
 <body>
   <header>
@@ -21,7 +21,11 @@
       <div id="language" role="group">
         <button data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <nav></nav>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page" data-zh="首页">Home</a>
+        <a href="mission.html" data-zh="使命与愿景">Mission and Vision</a>
+        <a href="team.html" data-zh="我们的团队">Our Team</a>
+      </nav>
       <a class="contact" href="contact.html">Contact Us</a>
     </div>
     <div id="links" role="navigation" hidden>
@@ -37,7 +41,12 @@
   </header>
   <main>
     <section id="home">
-      <div id="intro"></div>
+      <div id="intro">
+        <div class="tag" data-zh="FlexSense 读取器与贴片">FlexSense Reader &amp; Patch</div>
+        <h1>Your body talks <br>It translates<span>.</span></h1>
+        <p data-zh="可穿戴贴片与可复用读取器，旨在持续追踪出汗时的电解质流失和热暴露。">A wearable patch and a reusable reader designed to track electrolyte loss and heat exposure as you sweat.</p>
+        <a class="cta" href="#hardware"><span data-zh="工作原理">How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
       <div class="package-placeholder" aria-hidden="true"></div>
     </section>
     <section id="technology" class="wrap film" data-reveal>

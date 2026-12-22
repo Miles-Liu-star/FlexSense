@@ -6,10 +6,16 @@ const $ = selector => document.querySelector(selector);
 
 const page = $("main").id.replace("-page","") || "index";
 const contactPage = !!$("#contact-page");
-let zh = sessionStorage.flexLang==="zh";
+function preference(store,key,fallback){
+  try{return window[store].getItem(key) || fallback}catch{return fallback}
+}
+function remember(store,key,value){
+  try{window[store].setItem(key,value)}catch{/* Keep the in-memory preference. */}
+}
+let zh = preference("sessionStorage","flexLang","en")==="zh";
+let theme = preference("localStorage","theme","light");
 let count = 1000;
 const t = (en,cn) => zh ? cn : en;
-const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
 const explanation = (title,body) => `<h3>${title}</h3><p>${body}</p>`;
 const fold = (title,body,id="") => `<details ${id?'id="'+id+'"':""}><summary>${title}</summary>${body}</details>`;
 const tag = text => '<div class="tag">'+text+'</div>';
@@ -17,7 +23,7 @@ const tag = text => '<div class="tag">'+text+'</div>';
 function render(){
   const expanded = Array.from(document.querySelectorAll("details"), el=>el.open);
   document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.documentElement.dataset.theme = localStorage.theme || "light";
+  document.documentElement.dataset.theme = theme || "light";
   document.title=t("FlexSense | Wearable sweat sensor","FlexSense | 可穿戴汗液传感器");
   $("#language").ariaLabel=t("Language","语言");
   $("#menu").ariaLabel=t("On this page","本页导航");
@@ -29,21 +35,14 @@ function render(){
   document.dispatchEvent(new Event("language"));
   $(".contact").textContent = t("Contact Us","联系我们");
   const technology=t("How it works","工作原理"), cases=t("Usage Scenarios","使用场景"), research=t("Research","研究资料");
-  const pages = {
-    index:t("Home","首页"),
-    mission:t("Mission and Vision","使命与愿景"),
-    team:t("Our Team","我们的团队")
-  };
   for(const el of document.querySelectorAll("[data-zh]")){
     el.dataset.en ??= el.textContent;
     el.textContent=t(el.dataset.en,el.dataset.zh);
   }
-  $("nav").innerHTML=Object.entries(pages).map(([key,label])=>
-    `<a href="${key}.html"${page===key?' aria-current="page"':""}>${label}</a>`).join("");
-  $("#theme").textContent=localStorage.theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式");
+  $("#theme").textContent=theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式");
   if(contactPage){renderContact();return}
   if(page!=="index"){
-    document.title=pages[page]+" | FlexSense";
+    document.title=$('nav [aria-current="page"]').textContent+" | FlexSense";
     return;
   }
   $("dialog button").ariaLabel=t("Close","关闭");
@@ -52,10 +51,7 @@ function render(){
   $("#sample-title").textContent=t("HP-FLEX-R1 · Sample assembly","HP-FLEX-R1 · 样例装配模型");
   $("#technology video").ariaLabel=t("FlexSense sample animation","FlexSense 样例展示动画");
   $("#hydrogel video").ariaLabel=t("Hydrogel animation","水凝胶展示动画");
-  $("#intro").innerHTML=tag(t("FlexSense Reader & Patch","FlexSense 读取器与贴片"))+
-    '<h1>'+t("Your body talks <br>It translates","读懂汗水")+'<span>.</span></h1><p>'+
-    t("A wearable patch and a reusable reader designed to track electrolyte loss and heat exposure as you sweat.","可穿戴贴片与可复用读取器，旨在持续追踪出汗时的电解质流失和热暴露。")+
-    '</p><a class="cta" href="#hardware">'+technology+arrow+'</a>';
+  $("#intro h1").innerHTML=t("Your body talks <br>It translates","读懂汗水")+"<span>.</span>";
   $("#story").innerHTML = tag(technology)+`<h2>${t("A fresh patch.<br>One reader.","更换贴片，保留读取器。")}</h2><p>${t("A soft hydrogel patch sits against the skin. The Bluetooth reader snaps onto it, so you can change the patch without replacing the electronics.","柔软的水凝胶贴片贴合皮肤，蓝牙读取器扣在贴片上。每次只需更换贴片，就能继续使用电子部件。")}</p>`+
     explanation(t("What the patch senses","贴片感知什么"),t("The design uses skin contact and temperature readings to estimate heat exposure. Comparing sweat at two points could help account for evaporation when estimating electrolyte loss.","设计通过皮肤接触和温度读数估计热暴露。对比两处汗液信号，有望在估算电解质流失时校正蒸发影响。"))+
     explanation(t("How alerts would work","提示如何工作"),t("The reader would check skin contact before evaluating changes in heat exposure. It could sound a local alert and sync the record later over Bluetooth.","读取器会先确认皮肤接触，再评估热暴露变化。设计支持本地声音提示，随后通过蓝牙同步记录。"));
@@ -150,8 +146,8 @@ document.addEventListener("click",e=>{
     const anchor=Array.from(document.querySelectorAll("main section"))
       .find(el=>el.getBoundingClientRect().bottom>$("header").offsetHeight);
     const top=anchor?.getBoundingClientRect().top;
-    if(item.dataset.lang){zh=item.dataset.lang==="zh";sessionStorage.flexLang=item.dataset.lang}
-    else localStorage.theme=localStorage.theme==="dark"?"light":"dark";
+    if(item.dataset.lang){zh=item.dataset.lang==="zh";remember("sessionStorage","flexLang",item.dataset.lang)}
+    else {theme=theme==="dark"?"light":"dark";remember("localStorage","theme",theme)}
     render();
     if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:"instant"});
     if(item.id==="theme")$("#menu").focus({preventScroll:true});
@@ -181,7 +177,8 @@ function animateSections(){
 window.addEventListener("pageshow",e=>{
   if(!e.persisted)return;
   closeMenu();
-  zh=sessionStorage.flexLang==="zh";
+  zh=preference("sessionStorage","flexLang",zh?"zh":"en")==="zh";
+  theme=preference("localStorage","theme",theme);
   render();
 });
 window.onhashchange=reveal;

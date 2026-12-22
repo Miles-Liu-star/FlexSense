@@ -1,4 +1,5 @@
 "use strict";
+const viewerText=(en,cn)=>document.documentElement.lang==="zh-CN"?cn:en;
 function plot(c,commands,color){
   const tools={};
   let tool,x=0,y=0,region=false;
@@ -102,13 +103,13 @@ function startViewer(prefix,board){
   const points=new Map();
   const play=control("spin");
   function updateLabel(){
-    control("plus").ariaLabel=t("Zoom in","放大");
-    control("minus").ariaLabel=t("Zoom out","缩小");
+    control("plus").ariaLabel=viewerText("Zoom in","放大");
+    control("minus").ariaLabel=viewerText("Zoom out","缩小");
     play.textContent=auto?"Ⅱ":"▷";
-    play.ariaLabel=auto?t("Pause rotation","暂停旋转"):t("Rotate","自动旋转");
-    control("reset").ariaLabel=t("Reset view","重置视角");
-    canvas.ariaLabel=(prefix?"HP-MAIN-R1":"HP-FLEX-R1")+t(". Drag or use arrow keys to rotate.","。拖动或使用方向键旋转。");
-    control("hint").textContent=t("Drag to rotate","拖动旋转");
+    play.ariaLabel=auto?viewerText("Pause rotation","暂停旋转"):viewerText("Rotate","自动旋转");
+    control("reset").ariaLabel=viewerText("Reset view","重置视角");
+    canvas.ariaLabel=(prefix?"HP-MAIN-R1":"HP-FLEX-R1")+viewerText(". Drag or use arrow keys to rotate.","。拖动或使用方向键旋转。");
+    control("hint").textContent=viewerText("Drag to rotate","拖动旋转");
   }
   function draw(now){
     frame=0;
@@ -180,7 +181,7 @@ function unavailable(prefix,error){
   console.error(error);
   const stage=document.getElementById(prefix+"stage");
   stage.classList.add("blank-stage");
-  const label=()=>stage.textContent=t("3D view unavailable","三维视图暂不可用");
+  const label=()=>stage.textContent=viewerText("3D view unavailable","三维视图暂不可用");
   document.addEventListener("language",label);
   label();
   document.getElementById(prefix+"controls").hidden=true;
