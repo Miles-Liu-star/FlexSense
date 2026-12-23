@@ -34,7 +34,7 @@ function render(){
   }
   document.dispatchEvent(new Event("language"));
   $(".contact").textContent = t("Contact Us","联系我们");
-  const technology=t("How it works","工作原理"), cases=t("Usage Scenarios","使用场景"), research=t("Research","研究资料");
+  const technology=t("How it works","工作原理"), research=t("Research","研究资料");
   for(const el of document.querySelectorAll("[data-zh]")){
     el.dataset.en ??= el.textContent;
     el.textContent=t(el.dataset.en,el.dataset.zh);
@@ -46,7 +46,7 @@ function render(){
     if(page!=="technology")return;
     renderTechnology(technology,research);
   }else{
-    renderHome(cases);
+    renderHome();
   }
   document.querySelectorAll("details").forEach((el,i)=>el.open=!!expanded[i]);
 }
@@ -64,23 +64,8 @@ function renderTechnology(technology,research){
   renderResearch(research);
 }
 
-function renderHome(cases){
+function renderHome(){
   $("#intro h1").innerHTML=t("Your body talks <br>It translates","读懂汗水")+"<span>.</span>";
-  $("#cases").innerHTML=tag(cases)+"<h2>"+t("When is it time to check in?","什么时候需要关注身体状态？")+"</h2>"+
-    fold(t("Crew recovery","消防休整"),t("Heat builds up under turnout gear. A buzzer could prompt a crew check during a drill, and safety officers could compare alerts with rotation logs afterward.","防护服内的热量不断积聚。蜂鸣器可在演练中提示队员检查，安全员事后可对照轮换记录复盘。"))+
-    fold(t("Hot work environments","高温作业"),t("Hands-free alerts could help workers notice changes without checking a phone. Supervisors could review heat exposure alongside breaks over a full shift.","声音提示让工人无需查看手机就能留意变化。主管可将整班的热暴露与休息安排对照。"))+
-    fold(t("Personal training","个人训练"),t("A runner could compare sweat and salt loss on the same route at different times of day, using a fresh patch for each session.","跑者可以每次训练更换贴片，对比同一路线在不同时段的出汗和盐分流失情况。"))+
-    "<h3>"+t("Proposed pricing model","拟议收费方式")+"</h3><p>"+t("Teams could purchase readers, replenish patches and subscribe to shift reporting. Optional fire department reporting is estimated at $900 per year. Pricing for personal readers and refills is still open.","机构可采购读取器、补充贴片并订阅班次报告。消防部门可选报告服务预计每年 900 美元。个人版及替换贴片价格待定。")+"</p>";
-  $("#cases").insertAdjacentHTML("beforeend",`<a href="#pricing">${t("Estimate workplace costs","估算企业费用")} ↓</a>`);
-  const photos=[
-    ["crew",t("A firefighter resting after a drill","消防员在演练后休整")],
-    ["heat",t("A steelworker on the production floor","钢厂工人在高温车间作业")],
-    ["running",t("A runner on a riverside path at sunrise","跑者清晨沿河训练")]
-  ];
-  document.querySelectorAll("#cases details").forEach((item,i)=>{
-    const [file,alt]=photos[i];
-    item.insertAdjacentHTML("beforeend",`<img loading="lazy" decoding="async" width="1672" height="941" src="assets/${file}.webp" alt="${alt}">`);
-  });
   renderPricing();
 }
 

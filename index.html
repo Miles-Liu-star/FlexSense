@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlexSense | Wearable sweat sensor</title>
   <meta name="description" content="Explore the FlexSense wearable sweat sensor concept, its reusable reader and the simulations behind the design.">
-  <link rel="stylesheet" href="styles.css?v=worn-1">
-  <script defer src="script.js?v=tech-1"></script>
+  <link rel="stylesheet" href="styles.css?v=flow-1">
+  <script defer src="script.js?v=flow-1"></script>
+  <script defer src="scenarios.js"></script>
   <link rel="stylesheet" href="navigation.css">
   <script defer src="navigation.js"></script>
 </head>
@@ -86,7 +87,35 @@
       <div class="video-slot"><span data-zh="讲解视频即将上线">Video coming soon</span></div>
     </section>
     <section id="solutions">
-      <div class="wrap" id="cases"></div>
+      <div class="wrap" id="cases">
+        <div class="tag" data-zh="使用场景">Usage Scenarios</div>
+        <h2 data-zh="什么时候需要关注身体状态？">When is it time to check in?</h2>
+        <div class="scene-copy" aria-live="off">
+          <div>
+            <h3 data-zh="消防员">Firefighters</h3>
+            <p data-zh="防护服内的热量不断积聚。蜂鸣器可在演练中提示队员检查，安全员事后可对照轮换记录复盘。">Heat builds up under turnout gear. A buzzer could prompt a crew check during a drill, and safety officers could compare alerts with rotation logs afterward.</p>
+          </div>
+          <div aria-hidden="true">
+            <h3 data-zh="工业与高温作业人员">Industrial / High-temperature Workers</h3>
+            <p data-zh="声音提示让工人无需查看手机就能留意变化。主管可将整班的热暴露与休息安排对照。">Hands-free alerts could help workers notice changes without checking a phone. Supervisors could review heat exposure alongside breaks over a full shift.</p>
+          </div>
+          <div aria-hidden="true">
+            <h3 data-zh="健身爱好者">Fitness Enthusiasts</h3>
+            <p data-zh="跑者可以每次训练更换贴片，对比同一路线在不同时段的出汗和盐分流失情况。">A runner could compare sweat and salt loss on the same route at different times of day, using a fresh patch for each session.</p>
+          </div>
+        </div>
+        <div class="scene-flow">
+          <img src="assets/crew.webp" width="1672" height="941" alt="A firefighter resting after a drill" data-alt-zh="消防员在演练后休整" data-slot="0" draggable="false">
+          <img src="assets/heat.webp" width="1672" height="941" alt="A steelworker on the production floor" data-alt-zh="钢厂工人在高温车间作业" data-slot="1" draggable="false">
+          <img src="assets/running.webp" width="1672" height="941" alt="A runner on a riverside path at sunrise" data-alt-zh="跑者清晨沿河训练" data-slot="-1" draggable="false">
+          <button type="button" data-step="-1"></button>
+          <button type="button" data-step="1"></button>
+        </div>
+        <button type="button" class="scene-play"></button>
+        <h3 data-zh="拟议收费方式">Proposed pricing model</h3>
+        <p data-zh="机构可采购读取器、补充贴片并订阅班次报告。消防部门可选报告服务预计每年 900 美元。个人版及替换贴片价格待定。">Teams could purchase readers, replenish patches and subscribe to shift reporting. Optional fire department reporting is estimated at $900 per year. Pricing for personal readers and refills is still open.</p>
+        <a href="#pricing" data-zh="估算企业费用 ↓">Estimate workplace costs ↓</a>
+      </div>
     </section>
     <section class="wrap" id="pricing" data-reveal></section>
   </main>

@@ -67,7 +67,6 @@ details[open]>summary:after{content:"−"}
 #solutions{background:var(--soft)}
 
 
-#cases p:last-child{margin:12px 0 0}
 #cases a,.pdf,footer a{color:var(--blue);font-weight:500}
 .pdf{display:inline-block;margin:22px 0 60px}
 .chart img,.chart,input{width:100%}
@@ -360,8 +359,36 @@ header .tools nav{display:flex;margin:0;order:0;width:auto;height:auto;gap:inher
   header .contact{grid-row:2;grid-column:3;justify-self:end}
 }
 
-#cases details img{display:block;width:100%;height:auto;margin:22px 0 6px;border-radius:18px}
-#cases{padding-bottom:clamp(60px,7vw,136px)}
+#cases{text-align:center;padding:clamp(48px,5vw,88px) 0}
+#cases .tag{justify-content:center}
+#cases h2{margin:18px 5% 28px}
+#cases h3{margin:0;line-height:1.2;font-size:clamp(22px,2.1vw,34px)}
+#cases p{margin:12px auto 22px;max-width: min(90%,760px);text-wrap:pretty}
+.scene-copy{display:grid;padding-inline:4%;margin-bottom:10px}
+.scene-copy>div{grid-area:1/1}
+.scene-copy [aria-hidden=true]{visibility:hidden}
+.scene-flow{
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  width:min(100%,1480px,152vh);margin:auto;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none
+}
+.scene-flow img{
+  grid-area:1/1;width:64%;height:auto;border-radius:clamp(10px,1.6vw,24px);
+  pointer-events:none;transform:translateX(var(--x,0%)) scale(.82);opacity:.62;z-index:1;
+  clip-path:inset(0 34.75% round clamp(10px,1.6vw,24px))
+}
+.scene-flow [data-slot="-1"]{--x:-62.5%}
+.scene-flow [data-slot="1"]{--x:62.5%}
+.scene-flow [data-slot="0"]{transform:none;opacity:1;z-index:3;clip-path:none}
+.scene-flow button{position:absolute;inset:9% 2% 9% auto;width:16%;z-index:4;border-radius:12px}
+.scene-flow [data-step="-1"]{left:2%;right:auto}
+.scene-flow button:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
+.scene-play{display:block;margin:10px auto 32px;min-height:44px;padding:0 14px;color:var(--blue);font-size:14px;font-weight:500}
+@media(max-width:640px){
+  #cases h2{font-size:clamp(30px,7.6vw,40px)}
+  #cases p{font-size:16px}
+  .scene-copy{margin-bottom:0}
+  .scene-play{margin:4px auto 22px}
+}
 #pricing{--left:46px;--right:18px;--radius:10px;padding-block:clamp(38px,5vw,84px)}
 .price-plot{--series:var(--blue);position:static;width:auto;height:auto;margin:0 0 34px;font-variant-numeric:tabular-nums}
 .price-plot[data-key=total]{--series:#4267c7}
