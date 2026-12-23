@@ -28,19 +28,41 @@
 .purpose p{color:#d9edf2;max-width:44em}
 .purpose h3{font-size:18px;letter-spacing:0}
 .goals{color:var(--aqua)}
-.team-hero{text-align:center;background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--aqua) 20%,transparent),transparent 75%),var(--soft)}
-.team-hero .tag{justify-content:center}
-.team-hero .tag:after{content:"";width:34px;height:2px;background:currentColor}
-.team-hero p{margin-inline:auto;font-size:clamp(21px,2vw,32px);text-wrap:balance}
+#team-intro{
+  position:relative;isolation:isolate;text-align:center;color:white;
+  background:linear-gradient(#102333 50%,var(--paper) 60%);
+  min-height:max(var(--screen),40vw);padding:clamp(24px,10vh,8vw) 4vw 0
+}
+#team-intro::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(#071d30a8,rgba(8,29,46,.56) 20%,transparent 38%),
+    url("assets/team-lab.webp") 57% 26% / cover no-repeat;
+  filter:saturate(.91) contrast(1.04);
+  --photo-fade:black 76%,#000e 82%,#0008 88%,#0002 95%,transparent 100%;
+  mask-image:linear-gradient(var(--photo-fade))
+}
+#team-intro h1{
+  margin:0 auto;font-size:min(6vw,96px);line-height:1.1;word-break:keep-all;
+  text-shadow:0 2px 14px #00132366
+}
+@media(max-aspect-ratio:1/1){
+  #team-intro{padding-top:max(5vh,calc(var(--screen) / 2 - 44vw))}
+  #team-intro::before{
+    height:min(100%,96vw);margin-block:auto;
+    mask-image:linear-gradient(transparent,black 33%,var(--photo-fade))
+  }
+  #team-intro h1{font-size:9vw;max-width:10em}
+}
 .story{background:var(--paper)}
 .story img{width:100%;height:auto;border-radius:24px}
 .people{background:var(--soft)}
 
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#ddf8f7,#aed2df);color:#164c61;font-size:clamp(40px,5vw,82px);font-weight:500;letter-spacing:-.05em}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.profile:nth-child(2) .portrait{object-position:center top}
+.profile:nth-child(3) .portrait{object-position:center bottom}
 
 @media(prefers-reduced-motion:no-preference){
   .mission-hero>div,.team-hero>*{animation:enter .65s ease-out backwards}
-  .team-hero p{animation-delay:.12s}
 }
 @media(min-width:761px) and (max-width:1100px){
   .mission-hero img{height:auto;width:123%;max-width:none;inset:50% 0 auto auto;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
@@ -60,7 +82,6 @@
   .arm{min-height:250px;border-radius:18px}
   .story img{max-width:400px;justify-self:center}
 
-  .portrait{font-size:8vw;border-radius:12px}
 }
 #mission,#vision,#values,#team-story{align-items:center}
 #team-story{background:var(--blend)}
@@ -78,8 +99,7 @@
 .goals article{display:grid;grid-template-columns:36% 1fr;gap:6%;border-top:1px solid #ffffff35;padding:22px 0}
 .goals h3,.goals p{margin:0;font-size:clamp(17px,1.32vw,21px)}
 .goals a:hover{color:white}
-#team-intro,#members{display:flex;flex-direction:column;justify-content:center}
-#team-intro{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--aqua) 22%,transparent),transparent 72%)}
+#members{display:flex;flex-direction:column;justify-content:center}
 #members{background:var(--blend)}
 .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,50px);width:min(100%,1150px);margin:12px auto 0}
 .people h2{text-align:center}
@@ -100,9 +120,5 @@
   .goals article{display:block}
   .goals h3{margin-bottom:12px}
   .profiles{grid-template-columns:1fr;max-width:360px}
-  .portrait{font-size:66px}
   #purpose{padding-bottom:80px}
 }
-.profile:nth-child(2) .portrait{background:linear-gradient(145deg,#235875,#052532);color:#c5f7f6}
-.profile:nth-child(3) .portrait{background:linear-gradient(145deg,#bfede4,#69bbc5)}
-.profile[aria-expanded=true] .portrait{color:transparent}

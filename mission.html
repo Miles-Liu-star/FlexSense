@@ -6,6 +6,7 @@
   <title>Mission and Vision | FlexSense</title>
   <link rel="stylesheet" href="styles.css?v=tech-1">
   <link rel="stylesheet" href="about.css?v=scene-2">
+  <link rel="stylesheet" href="mission.css?v=central-1">
   <script defer src="script.js?v=tech-1"></script>
   <link rel="stylesheet" href="navigation.css">
   <script defer src="navigation.js"></script>
@@ -37,31 +38,28 @@
     </div>
   </header>
   <main id="mission-page">
-    <section class="mission-hero wrap">
+    <div class="mission-backdrop" aria-hidden="true">
       <img src="assets/mission-final.webp" alt="" width="1902" height="827" fetchpriority="high">
-      <div>
-        <div class="tag" data-zh="使命与愿景">Mission and Vision</div>
-        <h1 data-zh="看见汗水带走了什么。">See what sweat takes with it.</h1>
-        <p data-zh="我们正在研发 FlexSense 可穿戴贴片，希望让高温作业和运动中的人更容易察觉电解质流失。">We’re developing a wearable patch to help people notice electrolyte loss while they work or train in the heat.</p>
-        <a href="#mission" data-zh="我们的使命 ↓">Our Mission ↓</a>
-      </div>
-      <small data-zh="产品概念图">Product concept</small>
+    </div>
+    <section class="mission-heading" data-reveal>
+      <h1 data-zh="我们的使命与愿景">Our Mission &amp; Vision</h1>
+      <p data-zh="看见汗水带走了什么。">See what sweat takes with it.</p>
     </section>
-    <section class="wrap statement" id="mission" data-reveal>
-      <h2 data-zh="我们的使命">Our Mission</h2>
-      <div>
+    <div class="mission-landscape">
+      <section id="mission" data-reveal>
+        <h2 data-zh="我们的使命">Our Mission</h2>
         <p data-zh="出汗很容易察觉，但很难判断身体随汗液流失了多少盐分。">You can feel yourself sweating. It’s much harder to tell how much salt you’re losing.</p>
         <p data-zh="消防员穿着防护服、工人在炉前作业、跑者进行长距离训练时，都很难腾出手反复查看手机。我们希望通过贴片持续感知变化，在值得留意时给出简单的提示。">A firefighter in turnout gear, a worker at a furnace and a runner on a long climb have little time to check a screen. Our goal is to turn changes in sweat into a simple cue to pause and check in.</p>
-      </div>
-    </section>
-    <section id="vision" class="wrap vision" data-reveal>
-      <div>
+      </section>
+      <section id="vision" data-reveal>
         <h2 data-zh="我们的愿景">Our Vision</h2>
         <p data-zh="我们希望，查看自身状态能像出门前看天气一样自然。">We want a personal check-in to feel as routine as checking the weather.</p>
         <p data-zh="长期来看，连续记录可以帮助人们比较不同班次和训练中的变化。班组可以据此重新安排休息时间，运动者也可以了解气温变化对同一段跑程的影响。">Over time, patterns across shifts could help crews rethink when to take breaks. Runners could compare the same route on cool and hot days and plan their next session with more context.</p>
+      </section>
+      <div class="mission-summary" data-reveal>
+        <p data-zh="我们正在研发 FlexSense 可穿戴贴片，希望让高温作业和运动中的人更容易察觉电解质流失。">We’re developing a wearable patch to help people notice electrolyte loss while they work or train in the heat.</p>
       </div>
-      <div class="arm" role="img" aria-label="FlexSense"></div>
-    </section>
+    </div>
     <section id="values" class="wrap values" data-reveal>
       <div>
         <h2 class="tag" data-zh="我们的价值观">Our Values</h2>
@@ -70,8 +68,8 @@
       </div>
       <dl>
         <div><dt data-zh="创新">Innovation</dt><dd data-zh="从实际佩戴中的难题出发，例如如何只更换贴片，同时继续使用读取器。">Start with a practical question. Can someone replace the patch and keep using the same reader?</dd></div>
-        <div><dt data-zh="便捷易用">Accessibility</dt><dd data-zh="让双手忙碌、无法随时查看手机的人也能接收提示。">Design for people whose hands are busy and whose phones are out of reach.</dd></div>
-        <div><dt data-zh="可靠性">Reliability</dt><dd data-zh="明确区分模拟结果和实际佩戴数据，说明每个估算值的局限。">Distinguish simulations from wear tests and explain the limits of each estimate.</dd></div>
+        <div><dt data-zh="便捷">Accessibility</dt><dd data-zh="让双手忙碌、无法随时查看手机的人也能接收提示。">Design for people whose hands are busy and whose phones are out of reach.</dd></div>
+        <div><dt data-zh="可靠">Reliability</dt><dd data-zh="明确区分模拟结果和实际佩戴数据，说明每个估算值的局限。">Distinguish simulations from wear tests and explain the limits of each estimate.</dd></div>
         <div><dt data-zh="责任">Responsibility</dt><dd data-zh="让佩戴者知道记录了什么、记录的用途，以及哪些人可以查看。">Make it clear what gets recorded, why it matters and who can see it.</dd></div>
       </dl>
     </section>
