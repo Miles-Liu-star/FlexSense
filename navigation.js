@@ -1,30 +1,53 @@
 (() => {
   const nav = document.querySelector("header nav");
   const links = [...nav.querySelectorAll("a")];
-  const current = nav.querySelector('a[aria-current="page"]');
+  const active = () => nav.querySelector('[aria-current="page"]');
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const mouse = matchMedia("(hover: hover) and (pointer: fine)");
   const pill = document.createElement("i");
   pill.className = "fluid";
   pill.ariaHidden = "true";
-  const key = "flex.nav.motion";
-  let boxes, destination, nextURL, frame, last;
-  let center = 0, width = 0, speed = 0, stretch = 0;
+  nav.append(pill);
+
+  let target = active(), boxes, height, frame, last;
+  const state = {x:0, width:0, vx:0, vw:0, flow:0, vf:0};
 
   function measure() {
     const origin = nav.getBoundingClientRect().left;
     const pad = parseFloat(getComputedStyle(pill).paddingLeft);
+    height = pill.getBoundingClientRect().height;
     boxes = links.map(link => {
       const r = link.getBoundingClientRect();
-      return {left:r.left-origin, center:r.left-origin+r.width/2, width:r.width+2*pad};
+      return {left:r.left-origin, x:r.left-origin+r.width/2, width:r.width+2*pad};
     });
   }
 
+  // Draw from tail to nose in local coordinates. The neck lags behind the leading lobe.
+  function contour(w, h, flow) {
+    const r = h/2, f = Math.min(1,Math.abs(flow));
+    const tail = r*(1-.19*f), nose = w-r*(1+.09*f);
+    const waist = tail+(nose-tail)*(.5-.16*f);
+    const pinch = r*f*.31, rear = r-tail;
+    const x = value => flow < 0 ? w-value : value;
+    const side = (sign) => {
+      const y = depth => r+sign*(r-depth);
+      return [
+        [0, r], [0, y(rear+.45*tail)], [tail*.42,y(rear)], [tail,y(rear)],
+        [tail+(waist-tail)*.48,y(rear)], [waist-(waist-tail)*.3,y(pinch)], [waist,y(pinch)],
+        [waist+(nose-waist)*.36,y(pinch)], [nose-(nose-waist)*.51,y(0)], [nose,y(0)],
+        [nose+(w-nose)*.56,y(0)], [w,y(.45*r)], [w,r]
+      ].map(([px,py])=>x(px).toFixed(2)+" "+py.toFixed(2));
+    };
+    const top=side(-1), bottom=side(1).reverse();
+    return 'path("M '+top[0]+' C '+top.slice(1).join(" ")+' '+bottom.slice(1).join(" ")+' Z")';
+  }
+
   function paint() {
-    const left = center-width/2;
+    const {x,width,flow} = state;
+    const left = x-width/2;
     pill.style.width = width+"px";
     pill.style.transform = "translate3d("+left+"px,0,0)";
-    // Clip the contrasting ink to the moving highlight, even over intermediate links.
+    pill.style.clipPath = contour(width,height,flow);
     links.forEach((link,i)=>{
       const start = left-boxes[i].left;
       link.style.setProperty("--start",start+"px");
@@ -35,68 +58,47 @@
   function settle() {
     cancelAnimationFrame(frame);
     frame = 0;
-    speed = stretch = 0;
-    center = destination.center;
-    width = destination.width;
+    const {x,width} = boxes[links.indexOf(target)];
+    Object.assign(state,{x,width,vx:0,vw:0,flow:0,vf:0});
     paint();
   }
 
   function tick(now) {
-    const duration = Math.min(.04,Math.max(0,(now-last)/1000));
+    const dt = Math.min(.05,Math.max(0,(now-last)/1000));
     last = now;
-    // Small integration steps keep the damping consistent on slow frames.
-    for(let remaining=duration; remaining>0; remaining-=.006) {
-      const dt = Math.min(.006,remaining);
-      const distance = destination.center-center;
-      const frequency = 26-Math.min(6,Math.abs(distance)/60);
-      speed += (frequency*frequency*distance-1.78*frequency*speed)*dt;
-      center += speed*dt;
-      const extra = Math.min(32,Math.abs(speed)*.017);
-      stretch += (625*(destination.width+extra-width)-43*stretch)*dt;
-      width += stretch*dt;
+    const goal = boxes[links.indexOf(target)];
+    const s = state;
+    for(let remaining=dt; remaining>0; remaining-=.005) {
+      const step = Math.min(.005,remaining);
+      const dx = goal.x-s.x;
+      const rate = 25-Math.min(7,Math.abs(dx)/42);
+      s.vx += (rate*rate*dx-1.8*rate*s.vx)*step;
+      s.x += s.vx*step;
+      // Signed velocity bends the silhouette. A separate damped response lets it
+      // relax after the center stops, including when the user reverses mid-flight.
+      const bias = Math.tanh(s.vx/(height*21));
+      s.vf += (1156*(bias-s.flow)-48*s.vf)*step;
+      s.flow += s.vf*step;
+      const elongation = height*(.86*Math.abs(bias)+.46*Math.abs(s.flow));
+      s.vw += (900*(goal.width+elongation-s.width)-46*s.vw)*step;
+      s.width = Math.max(height,s.width+s.vw*step);
     }
-    if(Math.abs(center-destination.center)+Math.abs(width-destination.width)<.12 &&
-       Math.abs(speed)+Math.abs(stretch)<3) return settle();
+    if(Math.abs(s.x-goal.x)+Math.abs(s.width-goal.width)<.1 &&
+       Math.abs(s.vx)+Math.abs(s.vw)<3 && Math.abs(s.flow)<.01) return settle();
     paint();
     frame = requestAnimationFrame(tick);
   }
 
-  function move(link,animate) {
-    destination = boxes[links.indexOf(link)];
-    if (!animate || reduced.matches) return settle();
+  function move(link) {
+    target = link;
+    if (reduced.matches) return settle();
     if (!frame) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
   }
 
-  function connect(restored) {
-    let state;
-    try {
-      state = JSON.parse(sessionStorage.getItem(key));
-      sessionStorage.removeItem(key);
-    } catch { /* Storage may be unavailable in private browsing. */ }
-    nextURL = null;
-    if (!current) return;
-    measure();
-    const type = performance.getEntriesByType("navigation")[0]?.type;
-    const historyMove = restored || type==="back_forward";
-    const recent = state && Date.now()-state.time<8000;
-    const resume = recent && (historyMove || (type==="navigate" && state.to===current.href))
-      && state.url!==current.href && state.lang===document.documentElement.lang
-      && Math.abs(state.size-nav.offsetWidth)<2;
-    if (resume) {
-      center=state.center;
-      width=state.width;
-      speed=state.speed;
-      stretch=state.stretch;
-      paint();
-    }
-    move(current,resume);
-    nav.classList.add("ready");
-  }
-
-  for(const link of [...links,document.querySelector("header .contact")]) {
+  for(const link of links) {
     link.addEventListener("pointermove",event=>{
       if (event.pointerType!=="mouse" || !mouse.matches || reduced.matches) return;
       const r=link.getBoundingClientRect();
@@ -109,41 +111,44 @@
     });
   }
 
-  if(current) {
-    nav.append(pill);
-    nav.addEventListener("click",event=>{
-      const link=event.target.closest("a");
-      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey) return;
-      nextURL=link.href;
-      move(link,true);
-    });
-    // Carry the rendered shape through normal multi-page navigation, without delaying links.
-    window.addEventListener("pagehide",()=>{
-      cancelAnimationFrame(frame);
-      frame=0;
-      try {
-        sessionStorage.setItem(key,JSON.stringify({
-          time:Date.now(),url:current.href,to:nextURL,lang:document.documentElement.lang,
-          size:nav.offsetWidth,center,width,speed,stretch
-        }));
-      } catch { /* The next page can always use its own current link. */ }
-    });
-    const refresh=()=>{
-      measure();
-      move(current,false);
-    };
-    let initialized=false;
-    const resize = new ResizeObserver(()=>{
-      if (initialized) refresh();
-      initialized=true;
-    });
-    resize.observe(nav);
-    links.forEach(link=>resize.observe(link));
-    window.addEventListener("resize",refresh);
-    reduced.addEventListener("change",refresh);
-    new MutationObserver(refresh).observe(nav,{childList:true,subtree:true});
+  measure();
+  settle();
+  nav.classList.add("ready");
+  nav.addEventListener("navtarget", event=>move(event.detail));
+  const resize = new ResizeObserver(()=>{
+    measure();
+    if (!frame) settle();
+  });
+  resize.observe(nav);
+  links.forEach(link=>resize.observe(link));
+  reduced.addEventListener("change",settle);
+
+  // Native navigation fallback for local files and cross-document history.
+  const key = "flex.nav.liquid";
+  window.addEventListener("pagehide",()=>{
+    cancelAnimationFrame(frame);
+    frame = 0;
+    try {
+      sessionStorage.setItem(key,JSON.stringify({
+        time:Date.now(),from:active().href,size:nav.offsetWidth,state
+      }));
+    } catch {}
+  });
+  function resume(restored) {
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+    } catch {}
+    measure();
+    target = active();
+    if (!saved || saved.from===target.href || Date.now()-saved.time>8000 ||
+        Math.abs(saved.size-nav.offsetWidth)>2 ||
+        (!restored && performance.getEntriesByType("navigation")[0]?.type==="reload")) return settle();
+    Object.assign(state,saved.state);
+    paint();
+    move(target);
   }
-  connect(false);
-  window.addEventListener("pageshow",event=>{if(event.persisted)connect(true)});
+  resume(false);
+  window.addEventListener("pageshow",e=>{if(e.persisted)resume(true)});
 })();

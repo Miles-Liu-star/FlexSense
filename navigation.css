@@ -36,7 +36,7 @@ header nav:not(.ready) a[aria-current="page"]::before {
 }
 header nav:not(.ready) a[aria-current="page"]::before {inset-inline:calc(-1 * var(--pad))}
 header nav:not(.ready) a[aria-current="page"] {color:var(--contrast)}
-header nav .fluid {left:0;padding-inline:var(--pad)}
+header nav .fluid {left:0;padding-inline:var(--pad);border-radius:0}
 header nav.ready a span {
   color: transparent;
   background: linear-gradient(to right,
@@ -46,29 +46,25 @@ header nav.ready a span {
   -webkit-background-clip: text;
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  header nav a:hover span,header .tools .contact:hover {
+  header nav a:hover span {
     transform:translate(var(--mx,0px),var(--my,0px)) scale(1.045);
     transition:transform .16s ease-out;
   }
 }
-/* Keep the link positions identical on the model page and the other routes. */
-@media (min-width:1061px) and (max-width:1170px) {
-  body:has(#sample-model) header {gap:14px;padding-inline:3%}
-  body:has(#sample-model) header .tools nav {gap:inherit;font-size:inherit}
-}
 @media (max-width:700px) {
-  body:has(#sample-model) header .tools nav {overflow:visible;gap:inherit}
   header .tools nav {--pad:clamp(3px,.9vw,6px)}
   header nav a:active span {opacity:.65}
 }
 @media (max-width:560px) {
-  body:has(#sample-model) header .tools nav {gap:2.1vw}
-}
-@media (max-width:365px) {
-  header .tools nav {--pad:6px}
+  header .tools {display:contents}
+  header #language {justify-self:end}
+  header .tools nav {
+    grid-row:2;grid-column:1/-1;justify-self:end;
+    gap:clamp(6px,2.4vw,14px);font-size:clamp(10px,3.05vw,14px)
+  }
 }
 @media (prefers-reduced-motion:reduce) {
-  header nav a span,header .tools .contact {transition:none;transform:none}
+  header nav a span {transition:none;transform:none}
 }
 @media (forced-colors:active) {
   header nav.ready a span {color:LinkText;background:none}

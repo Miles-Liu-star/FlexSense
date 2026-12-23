@@ -4,8 +4,7 @@
 const $ = selector => document.querySelector(selector);
 
 
-const page = $("main").id.replace("-page","") || "index";
-const contactPage = !!$("#contact-page");
+const activeMain = () => $("main:not([hidden])");
 function preference(store,key,fallback){
   try{return window[store].getItem(key) || fallback}catch{return fallback}
 }
@@ -21,6 +20,7 @@ const fold = (title,body,id="") => `<details ${id?'id="'+id+'"':""}><summary>${t
 const tag = text => '<div class="tag">'+text+'</div>';
 
 function render(){
+  const page = activeMain().id.replace("-page","") || "index";
   const expanded = Array.from(document.querySelectorAll("details"), el=>el.open);
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.documentElement.dataset.theme = theme || "light";
@@ -33,14 +33,13 @@ function render(){
     button.setAttribute("aria-pressed",button.dataset.lang===t("en","zh"));
   }
   document.dispatchEvent(new Event("language"));
-  $(".contact").textContent = t("Contact Us","联系我们");
   const technology=t("How it works","工作原理"), research=t("Research","研究资料");
   for(const el of document.querySelectorAll("[data-zh]")){
     el.dataset.en ??= el.textContent;
     el.textContent=t(el.dataset.en,el.dataset.zh);
   }
   $("#theme").textContent=theme==="dark"?t("Light mode","浅色模式"):t("Dark mode","深色模式");
-  if(contactPage){renderContact();return}
+  if(page==="contact"){renderContact();return}
   if(page!=="index"){
     document.title=$('nav [aria-current="page"]').textContent+" | FlexSense";
     if(page!=="technology")return;
@@ -85,13 +84,13 @@ function renderPricing(){
   $("#pricing").innerHTML=`<div class="cost-wrap">
     ${tag(t("Pricing","费用估算"))}
     <h2>${t("Workplace cost calculator","企业费用计算器")}</h2>
-    ${pricePlot("unit",t("First-year unit price","首年人均费用"),400,800)}
-    ${pricePlot("total",t("First-year total cost","首年总费用"),0,1000000)}
+    ${pricePlot("unit",t("First-year unit price","首年人均费用"),60,110)}
+    ${pricePlot("total",t("First-year total cost","首年总费用"),0,140000)}
     <div class="cost-controls">
       <label for="workers">${t("Workers","人数")} <output for="workers">${count}</output></label>
     </div>
     <input id="workers" type="range" min="${minWorkers}" max="${maxWorkers}" step="${workerStep}" value="${count}">
-    <div class="estimate"><span>${t("Estimated first-year cost (CNY)","预计首年费用（人民币）")}</span>
+    <div class="estimate"><span>${t("Estimated first-year cost (USD)","预计首年费用（美元）")}</span>
       <strong id="amount" aria-live="polite"></strong>
     </div>
     <p id="total"></p>
@@ -100,10 +99,10 @@ function renderPricing(){
   estimate();
 }
 const minWorkers=25,maxWorkers=2000,workerStep=25;
-const money=n=>"¥"+n.toLocaleString("en-US",{maximumFractionDigits:2});
+const money=n=>"$"+n.toLocaleString("en-US");
 const workerX=n=>100*(n-minWorkers)/(maxWorkers-minWorkers);
 function quote(n){
-  const reader=43.2, rate=n>=1000?36:n>=300?43.2:n>=100?50.4:57.6;
+  const reader=6, rate=n>=1000?5:n>=300?6:n>=100?7:8;
   const unit=reader+12*rate;
   return {reader,rate,unit,total:n*unit};
 }
@@ -121,9 +120,9 @@ function pricePlot(key,title,low,high){
   }
   const ticks=[minWorkers,500,1000,1500,maxWorkers];
   return `<figure class="price-plot" data-key="${key}" data-low="${low}" data-high="${high}">
-    <figcaption>${title} · CNY <small>${t("by worker count","按人数")}</small></figcaption>
+    <figcaption>${title} · ${t("USD","美元")} <small>${t("by worker count","按人数")}</small></figcaption>
     <div class="plot-area">
-      ${[high,(high+low)/2,low].map(v=>`<span class="y-tick" style="top:${y(v)}%">${v>=1000?t(v===1000000?"1M":"500k",v/10000+"万"):v}</span>`).join("")}
+      ${[high,(high+low)/2,low].map(v=>`<span class="y-tick" style="top:${y(v)}%">${v>=1000?t(v/1000+"k",v/10000+"万"):v}</span>`).join("")}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" vector-effect="non-scaling-stroke"/></svg>
       <div class="guide"></div><b class="marker"></b><strong class="readout"></strong>
       ${ticks.map(n=>`<span class="x-tick" style="left:${workerX(n)}%">${n}</span>`).join("")}
@@ -151,7 +150,7 @@ function closeMenu(){
 }
 function reveal(){
   const id=location.hash.slice(1);
-  if(page==="index" && ["technology","hardware","hydrogel","research","math","demo","videos"].includes(id)){
+  if(!activeMain().id && ["technology","hardware","hydrogel","research","math","demo","videos"].includes(id)){
     location.replace("technology.html#"+id);return;
   }
   const el=document.getElementById(["math","demo","videos"].includes(id)?"research":id);
@@ -164,7 +163,7 @@ function closeProfiles(except){
     if(button!==except)button.setAttribute("aria-expanded","false");
   }
 }
-for(const button of document.querySelectorAll(".profile")){
+function bindProfile(button){
   const setOpen=open=>{
     closeProfiles(button);
     button.setAttribute("aria-expanded",String(open));
@@ -187,7 +186,7 @@ document.addEventListener("click",e=>{
   closeMenu();
   if(!item)return;
   if(item.dataset.lang||item.id==="theme"){
-    const anchor=Array.from(document.querySelectorAll("main section"))
+    const anchor=Array.from(activeMain().querySelectorAll("section"))
       .find(el=>el.getBoundingClientRect().bottom>$("header").offsetHeight);
     const top=anchor?.getBoundingClientRect().top;
     if(item.dataset.lang){zh=item.dataset.lang==="zh";remember("sessionStorage","flexLang",item.dataset.lang)}
@@ -203,7 +202,6 @@ document.addEventListener("click",e=>{
     document.getElementById(item.hash.slice(1)).open=true;
   }
 });
-if($("dialog"))$("dialog").onclick=()=>$("dialog").close();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#links").hidden){closeMenu();$("#menu").focus()}});
 const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries)if(isIntersecting){
@@ -213,7 +211,7 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:"0px 0px -6% 0px"});
 function animateSections(){
   observer.disconnect();
-  for(const el of document.querySelectorAll("#sample-model,#story,#cases,#wear,#research,[data-reveal]")){
+  for(const el of activeMain().querySelectorAll("#sample-model,#story,#cases,#wear,#research,[data-reveal]")){
     el.classList.toggle("pending",el.getBoundingClientRect().top>innerHeight*.94);
     observer.observe(el);
   }
@@ -226,6 +224,11 @@ window.addEventListener("pageshow",e=>{
   render();
 });
 window.onhashchange=reveal;
-render();
-animateSections();
+function showPage(){
+  activeMain().querySelectorAll(".profile").forEach(bindProfile);
+  if($("dialog"))$("dialog").onclick=()=>$("dialog").close();
+  render();
+  animateSections();
+}
+showPage();
 if(location.hash)reveal();
