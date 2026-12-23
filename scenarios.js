@@ -1,4 +1,4 @@
-(() => {
+function initScenarios(){
   const flow = document.querySelector(".scene-flow");
   const photos = [...flow.querySelectorAll("img")];
   const copy = document.querySelector(".scene-copy");
@@ -133,4 +133,4 @@
     visible = entry.isIntersecting;
     schedule();
   }).observe(flow);
-})();
+}

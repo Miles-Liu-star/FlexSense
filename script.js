@@ -69,11 +69,11 @@ function renderHome(){
 }
 
 function renderResearch(title){
-  const charts=["fig1_wear_verification_antispoof","fig2_foundry_8h_compliance","fig3_firefighter_flashover_rehab","fig4_monte_carlo_patent_evap"];
+
   const names=t(["Skin contact","Foundry shift","Firefighter recovery","Evaporation & uncertainty","Delivery stations"],["皮肤接触","铸造班次","消防休整","蒸发与不确定性","配送站点"]);
   const stations=[.77,.92,1.18,1.45,.84,1.62,2.01,.89,1.33,1.10,.79,1.74,1.28,.95,2.07,1.41,.88,1.56,1.05,.82];
   const figures=[0,1,2,3].map(i=>fold(names[i],
-    `<button class="chart" aria-label="${t("Enlarge","放大")} ${names[i]}"><img loading="lazy" alt="${names[i]}" src="assets/${charts[i]}.png"></button>`+
+    `<button class="chart" aria-label="${t("Enlarge","放大")} ${names[i]}"><img loading="lazy" alt="${names[i]}" src="${charts[i]}"></button>`+
     (i===1?fold(t("Sample shift log","班次示例"),"FND-2026-S8-B2 · "+t("5.417 hours in heat · 3 breaks","热暴露 5.417 小时 · 休息 3 次")):""))).join("");
   $("#research").innerHTML=tag(title)+`<h2>${t("Inside the simulations","模拟研究")}</h2>
     <p>${t("These models explore how the design might behave. Wear tests are still needed to validate electrolyte estimates and alerts.","这些模拟用于探索设计的可能表现。电解质估算和提醒功能仍需佩戴测试验证。")}</p>`+figures+
@@ -225,6 +225,16 @@ window.addEventListener("pageshow",e=>{
 });
 window.onhashchange=reveal;
 function showPage(){
+  const main = activeMain();
+  if (!main.dataset.initialized) {
+    main.dataset.initialized = "true";
+    if (!main.id) initScenarios();
+    if (main.id === "technology-page") {
+      initGel();
+      initTechnology(main);
+    }
+    if (main.id === "contact-page") initContact();
+  }
   activeMain().querySelectorAll(".profile").forEach(bindProfile);
   if($("dialog"))$("dialog").onclick=()=>$("dialog").close();
   render();

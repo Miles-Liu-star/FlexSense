@@ -24,6 +24,8 @@
   left:50%;
   width:min(194%,calc(var(--screen) * 3.45));
   max-width:none;
+  aspect-ratio:1902/827;
+  background:preview(mission-hero) center/cover;
   height:auto;
   transform:translate(-75%,-56%);
   filter:contrast(.84) saturate(.86);

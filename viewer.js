@@ -119,11 +119,16 @@ function startViewer(prefix,board){
     board.rotation.set(pitch,yaw,-.18,"XYZ");
     camera.position.z=2.1*Math.max(1,1/camera.aspect)/zoom;
     renderer.render(scene,camera);
+    if (!host.classList.contains("rendered")) {
+      host.classList.add("rendered");
+      control("controls").hidden=false;
+    }
     if(auto)request();
   }
   function request(){if(!frame)frame=requestAnimationFrame(draw)}
   function resize(){
     const w=host.clientWidth,h=host.clientHeight;
+    if (!w || !h) return;
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
     renderer.setSize(w,h,false);
     camera.aspect=w/h;
@@ -177,31 +182,23 @@ function startViewer(prefix,board){
   updateLabel();resize();
 }
 
-function unavailable(prefix,error){
-  console.error(error);
-  const stage=document.getElementById(prefix+"stage");
-  stage.classList.add("blank-stage");
-  const label=()=>stage.textContent=viewerText("3D view unavailable","三维视图暂不可用");
-  document.addEventListener("language",label);
-  label();
-  document.getElementById(prefix+"controls").hidden=true;
-}
-
-const media=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries)if(!isIntersecting)target.pause();
-});
-for(const video of document.querySelectorAll("video")){
-  media.observe(video);
-  video.onplay=()=>document.querySelectorAll("video").forEach(other=>{if(other!==video)other.pause()});
-}
-
 // The local STEP export uses tightly packed float vectors and unsigned short indices.
-async function sampleAssembly(){
-  const bytes=Uint8Array.from(atob(sampleGzip),c=>c.charCodeAt(0));
+async function sampleAssembly(packed){
+  const bytes=packed || Uint8Array.from(atob(sampleGzip),c=>c.charCodeAt(0));
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   const buffer=await new Response(stream).arrayBuffer();
   const length=new DataView(buffer).getUint32(12,true);
   const gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,length)));
+  if (packed) {
+    // Reverse the lossless byte shuffle in build.py before creating typed views.
+    const start=28+length, split=start+gltf.bufferViews[2].byteOffset;
+    const source=new Uint8Array(buffer), data=source.slice();
+    for (const [from,to,stride] of [[start,split,12],[split,buffer.byteLength,2]]) {
+      let cursor=from;
+      for (let lane=0;lane<stride;lane++)
+        for (let i=from+lane;i<to;i+=stride) source[i]=data[cursor++];
+    }
+  }
   function read(id){
     const a=gltf.accessors[id],view=gltf.bufferViews[a.bufferView];
     const Type=a.componentType===5126?Float32Array:Uint16Array;
@@ -244,4 +241,3 @@ async function sampleAssembly(){
   geometry.scale(...Array(3).fill(1/Math.max(size.x,size.y,size.z)));
   return new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.58,metalness:.12}));
 }
-sampleAssembly().then(mesh=>startViewer("",mesh)).catch(error=>unavailable("",error));

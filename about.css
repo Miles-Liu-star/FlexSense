@@ -15,7 +15,7 @@
 .statement p:first-child,.vision p:first-of-type,.story p:first-of-type{
   font-size:clamp(24px,2.35vw,40px);line-height:1.3;letter-spacing:-.025em;color:var(--ink);margin-top:0
 }
-.wrap p:last-child,.values dl{margin-block:0}
+:is(#mission-page,#team-page) .wrap p:last-child,.values dl{margin-block:0}
 .vision,.story{align-items:center;background:var(--soft)}
 .vision{grid-template-columns:1fr 46%;padding-right:0;overflow:hidden}
 .arm{height:100%;min-height:390px;background:url(assets/wear-final.webp) 86% center/cover;border-radius:24px 0 0 24px}
@@ -36,7 +36,8 @@
 #team-intro::before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(#071d30a8,rgba(8,29,46,.56) 20%,transparent 38%),
-    url("assets/team-lab.webp") 57% 26% / cover no-repeat;
+    url("assets/team-lab.webp") 57% 26% / cover no-repeat,
+    preview(team-lab) 57% 26% / cover no-repeat;
   filter:saturate(.91) contrast(1.04);
   --photo-fade:black 76%,#000e 82%,#0008 88%,#0002 95%,transparent 100%;
   mask-image:linear-gradient(var(--photo-fade))

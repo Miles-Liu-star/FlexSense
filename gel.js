@@ -1,4 +1,4 @@
-(() => {
+function initGel(){
   const scene = document.querySelector(".gel-scene");
   const canvas = scene.querySelector("#gel");
   const ctx = canvas.getContext("2d");
@@ -13,11 +13,12 @@
   const photo = new Image();
   const limit = (v, min, max) => Math.min(max, Math.max(min, v));
   function wake() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(update);
+    if (!frame && !document.hidden && !scene.parentElement.hidden) frame = requestAnimationFrame(update);
   }
 
   function layout() {
     const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
     width = box.width;
     height = box.height;
     // Former projected face plus rim: 269 of 400 units. Keep 1/3.5 of it.
@@ -118,6 +119,7 @@
 
   function update(now) {
     frame = 0;
+    if (scene.parentElement.hidden) return;
     const dt = limit((now-last)/1000, .001, .033);
     last = now;
     if (checkOverlap) {
@@ -185,4 +187,4 @@
   photo.onload=()=>{dirty=true;wake()};
   photo.src="assets/hydrogel.webp";
   layout();
-})();
+}

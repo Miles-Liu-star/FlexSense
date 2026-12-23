@@ -1,10 +1,16 @@
 # FlexSense
 
-直接打开 index.html，或在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 http://127.0.0.1:8000/ 。网站没有构建步骤，Three.js r160 和许可证在 assets 中。
+运行 `python build.py`（Python 3.10 以上，无额外依赖），再用 `python -m http.server 8000 --bind 127.0.0.1` 访问 http://127.0.0.1:8000/ 。直接打开 index.html 也可以浏览，Service Worker 需要 localhost 或 HTTPS。
+
+## 构建和发布
+
+编辑五个 HTML 的正文、各模块 JS、CSS 或媒体后，重新执行 `python build.py`。把生成的 site.js、site.css、assets/sample.bin、HTML 引用及 sw.js 末尾的清单随源文件一起提交。GitHub Pages 直接提供静态文件。构建会更新 HTML 头部的资源链接，保留每页的独立入口。site.js 包含站内切换所需的菜单和正文，site.css 内嵌小图，源样式中的 `preview(name)` 由构建脚本替换。
+
+静态资源用内容摘要生成版本参数。Service Worker 只缓存当前清单中的静态资源，导航重新校验 HTML，视频交给浏览器处理 Range。新 worker 在旧标签页关闭后清理过期资源。验证时用全新浏览器上下文访问项目子路径，依次切换五个入口，再回访并刷新，检查 Network、Cache Storage、视频跳转以及画布复用。
 
 ## 读取器电路板
 
-首屏使用 viewer.js 和 Three.js 按实际板框、叠层厚度和过孔生成三维板体。双面铜层、阻焊开窗与丝印按 Gerber 绘图指令在浏览器中绘制。绿色板面、金色焊盘、侧面颜色和反射参数为展示设定。源文件未提供装配实体、外壳或实物材质。下方 reader.webp 为上版概念图。
+Technology 的样例装配模型使用 viewer.js 和 Three.js r160。在网络环境下读取由 assets/sample-model.js 无损打包的 assets/sample.bin，本地文件模式使用原始脚本。以下电路板导出说明针对旧版板体，当前页面不会预加载 board.js。
 
 如需重新导出本版数据，在项目目录运行 `python export_board.py "ProDoc_Board1_2026-12-17.epro2" "HP-MAIN-R1_Gerber.zip"`。脚本针对本版矩形板、单孔径和特定 Gerber 指令集，核对板框与 181 个孔位。网页运行不需要 Python。
 

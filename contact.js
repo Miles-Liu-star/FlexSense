@@ -1,6 +1,5 @@
 "use strict";
-const form=document.querySelector("form");
-const fields=Array.from(form.querySelectorAll("input,textarea"));
+let form, fields;
 let map, marker, mapError=false, feedback="ready";
 function renderContact(){
   document.title=t("Contact Us","联系我们")+" | FlexSense";
@@ -32,7 +31,7 @@ function renderContact(){
   mapStatus();
 }
 function mapStatus(){
-  $("#map-status").textContent=mapError||!map?t("Map unavailable. Open in Amap above.","地图暂时无法加载，请点击上方链接打开高德地图。"):t("Ctrl + scroll to zoom","按住 Ctrl 滚动缩放");
+  $("#map-status").textContent=!map&&!mapError?t("Loading map…","正在加载地图…"):mapError?t("Map unavailable. Open in Amap above.","地图暂时无法加载，请点击上方链接打开高德地图。"):t("Ctrl + scroll to zoom","按住 Ctrl 滚动缩放");
 }
 function initializeMap(){
   // Amap POI B000A4BC2B and its tiles both use GCJ-02.
@@ -63,18 +62,25 @@ function showFeedback(){
     draft:t("Send the draft in your email app. If it didn’t open, use the email address above.","请在邮件客户端中发送草稿。若未打开，请使用上方邮箱联系。")
   }[feedback];
 }
-form.oninput=e=>{e.target.removeAttribute("aria-invalid");feedback="ready";showFeedback()};
-form.onsubmit=e=>{
-  e.preventDefault();
-  const bad=fields.find(f=>!f.value.trim()||!f.validity.valid||
-    (f.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value)));
-  if(bad){
-    feedback=bad.value.trim()?"invalid":"missing";
-    bad.setAttribute("aria-invalid","true");
-    bad.focus();showFeedback();return;
-  }
-  const [sender,email,subject,message]=fields.map(f=>f.value.trim());
-  const body=[message,"",sender,email].join("\n").replace(/\n/g,"\r\n");
-  feedback="draft";showFeedback();
-  location.href=$("#recipient").href+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-};
+function initContact(){
+  form=document.querySelector("form");
+  fields=Array.from(form.querySelectorAll("input,textarea"));
+  prepareMap().then(()=>{
+    if (!form.closest("main").hidden) renderContact();
+  }).catch(()=>{mapError=true;mapStatus()});
+  form.oninput=e=>{e.target.removeAttribute("aria-invalid");feedback="ready";showFeedback()};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const bad=fields.find(f=>!f.value.trim()||!f.validity.valid||
+      (f.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value)));
+    if(bad){
+      feedback=bad.value.trim()?"invalid":"missing";
+      bad.setAttribute("aria-invalid","true");
+      bad.focus();showFeedback();return;
+    }
+    const [sender,email,subject,message]=fields.map(f=>f.value.trim());
+    const body=[message,"",sender,email].join("\n").replace(/\n/g,"\r\n");
+    feedback="draft";showFeedback();
+    location.href=$("#recipient").href+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  };
+}
