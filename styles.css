@@ -416,7 +416,7 @@ header .tools nav{display:flex;margin:0;order:0;width:auto;height:auto;gap:inher
 #value p{margin:0}
 #value h3{color:var(--blue)}
 #explainer{align-items:center}
-.video-slot{width:min(100%,100vh,1040px);aspect-ratio:16/9;display:grid;place-items:center;border-radius:22px;background:var(--paper);color:var(--muted)}
+.video-slot{width:min(100%,100vh,1040px);aspect-ratio:960/544;display:block;border-radius:22px;background:#071327 preview(meet) center/cover}
 @media(max-width:720px){
   .forecast,#value article{grid-template-columns:1fr}
   .forecast{gap:36px;margin-top:8px}

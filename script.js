@@ -229,10 +229,8 @@ function showPage(){
   if (!main.dataset.initialized) {
     main.dataset.initialized = "true";
     if (!main.id) initScenarios();
-    if (main.id === "technology-page") {
-      initGel();
-      initTechnology(main);
-    }
+    if (main.id === "technology-page") initGel();
+    if (main.querySelector("video, #stage")) initMedia(main);
     if (main.id === "contact-page") initContact();
   }
   activeMain().querySelectorAll(".profile").forEach(bindProfile);

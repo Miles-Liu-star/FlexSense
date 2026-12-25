@@ -28,10 +28,6 @@ function dependency(url, style=false) {
   return dependencies.get(url);
 }
 
-function prepareMap() {
-  return Promise.all([dependency("assets/leaflet-leaflet.css",true), dependency("assets/leaflet-leaflet.js")]);
-}
-
 let modelBytes;
 function prepareGeometry() {
   if (location.protocol === "file:") return dependency("assets/sample-model.js").then(()=>null);
@@ -49,7 +45,7 @@ function prepareViewer() {
   return Promise.all([prepareGeometry(),dependency("assets/three.min.js"),dependency("viewer.js")]);
 }
 
-function initTechnology(main) {
+function initMedia(main) {
   const media = new IntersectionObserver(entries=>{
     for (const {target,isIntersecting} of entries) if (!isIntersecting) target.pause();
   });
@@ -74,7 +70,8 @@ function initTechnology(main) {
         });
     }
   },{rootMargin:"100px"});
-  nearby.observe(main.querySelector("#stage"));
+  const stage = main.querySelector("#stage");
+  if (stage) nearby.observe(stage);
   for (let video of main.querySelectorAll("video")) {
     const prepared = preparedVideos.get(video.src);
     if (prepared && !prepared.error) {
@@ -85,7 +82,7 @@ function initTechnology(main) {
     media.observe(video);
     video.onplay = ()=>main.querySelectorAll("video").forEach(other=>{if (other !== video) other.pause()});
   }
-  preparedVideos.clear();
+  if (stage) preparedVideos.clear();
 }
 
 function warmImage(url) {
@@ -128,7 +125,6 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
 
 for (const event of ["pointerover","focusin","touchstart"]) {
   document.querySelector("header nav").addEventListener(event,e=>{
-    if (e.target.closest('a[href="contact.html"]')) prepareMap().catch(()=>{});
     if (e.target.closest('a[href="technology.html"]') && !limited()) prepareGeometry().catch(()=>{});
   },{passive:true});
 }
